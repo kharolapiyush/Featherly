@@ -29,3 +29,6 @@ dist/
 # Training artefacts (keep class_names/metadata/history JSON in git)
 ml/models/checkpoints/
 ml/models/*.log
+
+# Local tool settings
+.claude/
