@@ -20,6 +20,47 @@ The exported ONNX model gives the same top answer as the original Keras model on
 TensorFlow, so confidence values in the demo can differ by a point or two, and close-call ("not sure")
 results may list their guesses in a different order.
 
+## Screenshots
+
+All results below are real outputs of the trained model on photos from the held-out test set.
+
+**Browser demo (GitHub Pages)**
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/demo-result.png" alt="Demo identifying a Blue Jay with 99.1% confidence"></td>
+    <td width="50%"><img src="screenshots/demo-uncertain.png" alt="Demo returning 'Not sure about this one' for a Painted Bunting below the 65% threshold"></td>
+  </tr>
+  <tr>
+    <td align="center">A confident identification: Blue Jay, 99.1%</td>
+    <td align="center">Below the 65% threshold the app says it is not sure and shows its best guesses</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="70%"><img src="screenshots/demo-home.png" alt="Demo start page with the photo drop zone"></td>
+    <td width="30%"><img src="screenshots/demo-mobile.png" alt="Demo on a phone identifying a Mallard"></td>
+  </tr>
+  <tr>
+    <td align="center">Start page: drag and drop, browse or paste a photo</td>
+    <td align="center">Mobile layout</td>
+  </tr>
+</table>
+
+**Website (React app with the FastAPI backend)**
+
+<table>
+  <tr>
+    <td width="50%"><img src="screenshots/website-home.png" alt="Avestra AI website home page"></td>
+    <td width="50%"><img src="screenshots/website-result.png" alt="Website identifying a Cardinal with 98% confidence through the backend"></td>
+  </tr>
+  <tr>
+    <td align="center">Home page</td>
+    <td align="center">Prediction from the <code>/predict</code> endpoint: Cardinal, 98%</td>
+  </tr>
+</table>
+
 ## Features
 
 - **Drag-and-drop identification**: drop, browse or paste a photo, preview it, then click *Identify bird*
@@ -43,6 +84,11 @@ Measured on the held-out test set, which was never used for training or for choo
 - Confidence threshold: **0.65**, chosen on validation data. On the test set it accepts 59% of photos, and 92% of those are correct.
 - Training: about 55 minutes on CPU (AMD Ryzen 5 5600H). TensorFlow has no GPU support on native Windows.
 - Most errors are between look-alike species (e.g. Fish Crow vs American Crow, terns, gulls, sparrows).
+
+![Training and validation accuracy and loss per epoch](ml/evaluation/results/training_curves.png)
+
+Validation accuracy levels off at about 72% while training accuracy keeps rising. Fine-tuning (after the dashed line)
+made validation loss worse, so the model saved before fine-tuning is the one used.
 
 Full reports, the confusion matrix and the training curves are in [`ml/evaluation/results/`](ml/evaluation/results/).
 
@@ -78,6 +124,7 @@ Featherly/
 ├── index.html               GitHub Pages demo (runs the model in the browser)
 ├── model/                   ONNX model + class names used by the demo
 ├── samples/                 optional example photos for the demo
+├── screenshots/             images used in this README
 ├── run.bat                  double-click launcher (Windows)
 ├── ml/
 │   ├── data/                dataset inspection script and report
