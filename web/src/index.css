@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Tailwind v4 turns every --color-* into utilities such as
+  bg-forest, text-forest, border-sky ... and --font-* into font-display etc.
+*/
+@theme {
+  --color-forest: #1f4d3a;       /* primary: buttons, headings, brand */
+  --color-forest-deep: #12301f;  /* body text */
+  --color-moss: #6f8f55;         /* secondary accent */
+  --color-paper: #fafaf6;        /* page background (off-white) */
+  --color-sand: #ede6d6;         /* soft beige surfaces */
+  --color-sand-deep: #d9cfb8;    /* beige borders */
+  --color-sky: #cfe3ee;          /* light sky accent */
+  --color-sky-deep: #2f6f99;     /* links, focus rings, drag-over state */
+  --color-danger: #a8321f;       /* errors */
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-forest-deep);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-sky-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Faint topographic contour lines: the page's nature texture */
+.bg-contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23d9cfb8' stroke-width='1'%3E%3Cpath d='M-20 80 C 80 40, 160 120, 260 80 S 440 30, 620 90'/%3E%3Cpath d='M-20 110 C 90 70, 170 150, 270 110 S 450 60, 620 120'/%3E%3Cpath d='M-20 140 C 100 100, 180 180, 280 140 S 460 90, 620 150'/%3E%3Cpath d='M-20 260 C 60 230, 140 300, 240 270 S 420 210, 620 260'/%3E%3Cpath d='M-20 290 C 70 260, 150 330, 250 300 S 430 240, 620 290'/%3E%3Cpath d='M-20 320 C 80 290, 160 360, 260 330 S 440 270, 620 320'/%3E%3Cpath d='M-20 350 C 90 320, 170 390, 270 360 S 450 300, 620 350'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 400px;
+}
+
+/* Page enter transition (runs when the route changes) */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-in 320ms ease-out both; }
+
+/* Viewfinder sweep shown while the model is working */
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.animate-scan { animation: scan 1.6s ease-in-out infinite alternate; }
+
+/* Indeterminate progress bar */
+@keyframes slide {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.animate-slide { animation: slide 1.3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
