@@ -75,8 +75,10 @@ so images are prepared identically during training and prediction.
 
 ```
 Featherly/
+├── index.html               GitHub Pages demo (runs the model in the browser)
+├── model/                   ONNX model + class names used by the demo
+├── samples/                 optional example photos for the demo
 ├── run.bat                  double-click launcher (Windows)
-├── docs/                    GitHub Pages demo (index.html + ONNX model)
 ├── ml/
 │   ├── data/                dataset inspection script and report
 │   ├── training/            train_bird_model.py
@@ -149,27 +151,27 @@ python ml/prediction/predict.py path\to\bird.jpg
 
 ## GitHub Pages demo
 
-The static demo lives in [`docs/`](docs/): one `index.html` plus the model exported to ONNX.
+The static demo is [`index.html`](index.html) at the root of the repository, plus the model exported to ONNX in [`model/`](model/).
 
 **Publish it:** on GitHub, open **Settings → Pages**, set *Source* to **Deploy from a branch**,
-choose branch **main** and folder **/docs**, then click **Save**. The site appears at
+choose branch **main** and folder **/ (root)**, then click **Save**. The site appears at
 `https://kharolapiyush.github.io/Featherly/` within a few minutes.
 
 **Preview locally:**
 
 ```powershell
-python -m http.server 8090 --directory docs     # then open http://localhost:8090
+python -m http.server 8090     # from the project root, then open http://localhost:8090
 ```
 
 **After retraining**, re-export the model for the demo and check it against Keras:
 
 ```powershell
-python ml/export/export_onnx.py           # writes docs/model/featherly.onnx, class_names.json, model_info.json
+python ml/export/export_onnx.py           # writes model/featherly.onnx, class_names.json, model_info.json
 python ml/export/export_onnx.py --verify  # compares ONNX with Keras on the test set
 ```
 
-**Example photos (optional):** put your own photos in `docs/samples/` and list them in
-`docs/samples/samples.json`, e.g. `[{ "file": "robin.jpg", "label": "Garden visitor" }]`.
+**Example photos (optional):** put your own photos in `samples/` and list them in
+`samples/samples.json`, e.g. `[{ "file": "robin.jpg", "label": "Garden visitor" }]`.
 They appear as clickable examples under the upload area. Only add photos you have the right to publish.
 
 ## API

@@ -1,6 +1,6 @@
 """
 Export the trained Keras model to ONNX so it can run in a web browser
-(onnxruntime-web) for the GitHub Pages demo in docs/.
+(onnxruntime-web) for the GitHub Pages demo (index.html at the repository root).
 
 Why ONNX: GitHub Pages only serves static files; it cannot run Python.
 ONNX Runtime Web runs the same network in the browser with WebAssembly.
@@ -106,7 +106,7 @@ def verify(model_path: Path, onnx_path: Path, data_dir: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=str(ML_DIR / "models" / "featherly_bird_model.keras"))
-    ap.add_argument("--out", default=str(ROOT / "docs" / "model" / "featherly.onnx"))
+    ap.add_argument("--out", default=str(ROOT / "model" / "featherly.onnx"))
     ap.add_argument("--data-dir", default=str(ROOT / "archive"))
     ap.add_argument("--verify", action="store_true", help="only compare an existing ONNX file with Keras")
     args = ap.parse_args()
