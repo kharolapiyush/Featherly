@@ -4,3 +4,8 @@ pillow>=10.0
 tensorflow>=2.20
 scikit-learn>=1.5
 matplotlib>=3.8
+
+# Only needed for ml/export/export_onnx.py (GitHub Pages demo)
+tf2onnx>=1.17
+onnx>=1.17
+onnxruntime>=1.20

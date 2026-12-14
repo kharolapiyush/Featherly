@@ -1,0 +1,7 @@
+{
+  "model_version": "efficientnetb0-20261214",
+  "confidence_threshold": 0.65,
+  "test_accuracy": 0.7342038753159225,
+  "test_top3_accuracy": 0.8866891322662174,
+  "num_classes": 200
+}

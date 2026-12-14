@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Featherly: bird species identification demo</title>
+  <meta name="description" content="Identify bird species from your own photos. The AI model runs entirely in your browser." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #1f4d3a; --forest-deep: #12301f; --moss: #6f8f55;
+      --paper: #fafaf6; --sand: #ede6d6; --sand-deep: #d9cfb8;
+      --sky: #cfe3ee; --sky-deep: #2f6f99; --danger: #a8321f;
+      --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --serif: "Newsreader", ui-serif, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--forest-deep); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+    /* contour texture behind the hero */
+    .contours {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cg fill='none' stroke='%23d9cfb8' stroke-width='1'%3E%3Cpath d='M-20 80 C 80 40, 160 120, 260 80 S 440 30, 620 90'/%3E%3Cpath d='M-20 110 C 90 70, 170 150, 270 110 S 450 60, 620 120'/%3E%3Cpath d='M-20 140 C 100 100, 180 180, 280 140 S 460 90, 620 150'/%3E%3Cpath d='M-20 260 C 60 230, 140 300, 240 270 S 420 210, 620 260'/%3E%3Cpath d='M-20 290 C 70 260, 150 330, 250 300 S 430 240, 620 290'/%3E%3Cpath d='M-20 320 C 80 290, 160 360, 260 330 S 440 270, 620 320'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 600px 400px;
+    }
+
+    header.top { position: sticky; top: 0; z-index: 10; background: rgba(250,250,246,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sand); }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; max-width: 1080px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--forest); font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; }
+    .logo svg { width: 34px; height: 34px; }
+    .gh { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--sand-deep); color: var(--forest); text-decoration: none; font-weight: 500; font-size: .95rem; }
+    .gh:hover { background: var(--sand); }
+
+    .hero { position: relative; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(250,250,246,.35), rgba(250,250,246,.75) 60%, var(--paper)); pointer-events: none; }
+    .hero .wrap { position: relative; z-index: 1; padding-top: 56px; padding-bottom: 40px; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.1rem); line-height: 1.04; letter-spacing: -.03em; margin: 0; color: var(--forest); font-weight: 600; max-width: 14ch; }
+    .lede { font-family: var(--serif); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.55; color: rgba(18,48,31,.8); margin: 18px 0 0; max-width: 40em; }
+    .privacy { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; font-size: .9rem; color: rgba(18,48,31,.7); }
+    .privacy svg { width: 16px; height: 16px; color: var(--moss); }
+
+    /* ---------- dropzone ---------- */
+    .tool { margin-top: 34px; }
+    .drop {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      min-height: 360px; padding: 48px 24px; border: 2px dashed var(--sand-deep); border-radius: 28px; background: rgba(255,255,255,.75);
+      transition: background .2s, border-color .2s; cursor: pointer;
+    }
+    .drop:hover { border-color: rgba(31,77,58,.5); background: #fff; }
+    .drop.dragging { border-color: var(--sky-deep); background: rgba(207,227,238,.6); }
+    .drop.has-error { border-color: rgba(168,50,31,.6); }
+    .corner { position: absolute; width: 36px; height: 36px; border: 0 solid rgba(31,77,58,.7); transition: all .3s ease-out; pointer-events: none; }
+    .c-tl { top: 28px; left: 28px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 12px; }
+    .c-tr { top: 28px; right: 28px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 12px; }
+    .c-bl { bottom: 28px; left: 28px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 12px; }
+    .c-br { bottom: 28px; right: 28px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 12px; }
+    .active .corner { border-color: var(--sky-deep); }
+    .active .c-tl { top: 18px; left: 18px; } .active .c-tr { top: 18px; right: 18px; }
+    .active .c-bl { bottom: 18px; left: 18px; } .active .c-br { bottom: 18px; right: 18px; }
+    .light .corner { border-color: rgba(255,255,255,.9); }
+    .drop-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--sand); color: var(--forest); display: grid; place-items: center; margin-bottom: 22px; transition: transform .3s; }
+    .drop:hover .drop-icon { transform: scale(1.05); }
+    .drop.dragging .drop-icon { background: var(--sky-deep); color: #fff; transform: scale(1.1); }
+    .drop-icon svg { width: 36px; height: 36px; }
+    .drop-title { font-size: clamp(1.5rem, 3.4vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; color: var(--forest); margin: 0; }
+    .drop-sub { margin: 8px 0 0; color: rgba(18,48,31,.75); }
+    .drop-hint { margin: 18px 0 0; font-size: .88rem; color: rgba(18,48,31,.6); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; background: var(--forest); color: var(--paper); font-weight: 500; padding: 12px 28px; font-size: 1rem; transition: background .15s, transform .1s; }
+    .btn:hover { background: var(--forest-deep); }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .65; cursor: wait; }
+    .btn-lg { padding: 16px 36px; font-size: 1.12rem; font-weight: 600; box-shadow: 0 10px 30px -12px rgba(31,77,58,.8); }
+    .btn-ghost { background: rgba(255,255,255,.12); color: var(--paper); padding: 6px 14px; font-size: .9rem; }
+    .btn-ghost:hover { background: rgba(255,255,255,.22); }
+    .btn-outline { background: transparent; color: var(--forest); border: 1px solid var(--sand-deep); }
+    .btn-outline:hover { background: var(--sand); }
+    .error { margin: 16px auto 0; max-width: 30rem; padding: 12px 16px; border-radius: 12px; background: rgba(168,50,31,.1); color: var(--danger); font-weight: 500; font-size: .92rem; }
+
+    /* ---------- preview ---------- */
+    .preview { border-radius: 28px; overflow: hidden; background: var(--forest-deep); transition: box-shadow .2s; }
+    .preview.dragging { box-shadow: 0 0 0 4px var(--paper), 0 0 0 8px var(--sky-deep); }
+    .photo { position: relative; }
+    .photo img { margin: 0 auto; max-height: 460px; width: 100%; object-fit: contain; transition: opacity .4s; }
+    .busy .photo img { opacity: .7; }
+    .scan { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; }
+    .busy .scan { display: block; }
+    .scan::before { content: ""; position: absolute; left: 0; right: 0; height: 50%; background: linear-gradient(to bottom, transparent, rgba(207,227,238,.32), transparent); animation: scan 1.6s ease-in-out infinite alternate; }
+    @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+    .status { position: absolute; left: 20px; right: 20px; bottom: 20px; background: rgba(250,250,246,.96); border-radius: 16px; padding: 14px 18px; display: none; }
+    .status.show { display: block; }
+    .status p { margin: 0; font-weight: 500; color: var(--forest); }
+    .bar { height: 8px; border-radius: 99px; background: var(--sand); margin-top: 10px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--forest); border-radius: 99px; width: 0; transition: width .2s; }
+    .bar.indeterminate > span { width: 33%; background: var(--sky-deep); animation: slide 1.3s ease-in-out infinite; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+    figcaption { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 20px; color: rgba(250,250,246,.85); font-size: .9rem; }
+    figcaption .meta { color: rgba(250,250,246,.55); margin-left: 8px; }
+    figcaption .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; justify-content: center; margin-top: 24px; }
+
+    /* ---------- result ---------- */
+    .result { margin-top: 24px; padding: 30px; border-radius: 28px; border: 1px solid var(--sand-deep); background: #fff; animation: rise .35s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .kicker { margin: 0; font-size: .9rem; font-weight: 500; color: var(--moss); }
+    .species { margin: 4px 0 0; font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -.025em; font-weight: 600; color: var(--forest); }
+    .chip { display: inline-block; margin-top: 16px; padding: 6px 14px; border-radius: 999px; background: var(--forest); color: var(--paper); font-weight: 600; font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .uncertain-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.9rem; letter-spacing: -.02em; color: var(--forest); }
+    .uncertain-title svg { width: 28px; height: 28px; flex: none; }
+    .explain { font-family: var(--serif); font-size: 1.12rem; line-height: 1.55; color: rgba(18,48,31,.8); margin: 12px 0 0; max-width: 38em; }
+    .topk { margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--sand); }
+    .topk h3 { margin: 0 0 12px; font-size: .9rem; font-weight: 600; color: rgba(18,48,31,.7); }
+    .topk li { padding: 8px 0; }
+    .topk .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .topk .pct { font-weight: 600; color: var(--forest); font-variant-numeric: tabular-nums; font-size: .95rem; }
+    .topk .bar { margin-top: 6px; height: 8px; }
+    .topk .bar > span { transition: width .6s ease-out; }
+    .topk li:not(:first-child) .bar > span { background: rgba(111,143,85,.75); }
+    .result-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 26px; }
+    .small { font-size: .82rem; color: rgba(18,48,31,.55); }
+
+    /* ---------- samples ---------- */
+    .samples { margin-top: 30px; }
+    .samples h2 { font-size: 1.05rem; margin: 0 0 12px; color: var(--forest); font-weight: 600; }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+    .sample { padding: 0; border: 0; background: var(--sand); border-radius: 16px; overflow: hidden; text-align: left; transition: transform .15s; }
+    .sample:hover { transform: translateY(-2px); }
+    .sample img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .sample span { display: block; padding: 8px 10px; font-size: .82rem; color: var(--forest-deep); }
+
+    /* ---------- info sections ---------- */
+    section.info { margin-top: 72px; }
+    section.info h2 { font-size: 1.9rem; letter-spacing: -.02em; margin: 0; color: var(--forest); font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 22px; }
+    .stat { background: var(--sand); border-radius: 22px; padding: 20px; }
+    .stat b { display: block; font-size: 2rem; letter-spacing: -.02em; color: var(--forest); font-variant-numeric: tabular-nums; }
+    .stat span { font-size: .92rem; color: rgba(18,48,31,.75); }
+    .steps { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { counter-increment: step; display: flex; gap: 16px; padding: 10px 0; }
+    .steps li::before { content: counter(step); flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--forest); color: var(--paper); display: grid; place-items: center; font-weight: 600; font-size: .95rem; }
+    .steps p { margin: 4px 0 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.5; color: rgba(18,48,31,.82); }
+    .limits { margin-top: 22px; padding: 22px 26px; border-radius: 22px; background: rgba(207,227,238,.45); font-family: var(--serif); font-size: 1.08rem; line-height: 1.55; }
+    .limits ul { margin: 0; padding-left: 1.2em; }
+    details.species-list { margin-top: 22px; border: 1px solid var(--sand-deep); border-radius: 22px; background: #fff; }
+    details.species-list summary { cursor: pointer; padding: 18px 22px; font-weight: 600; color: var(--forest); }
+    .species-body { padding: 0 22px 22px; }
+    .species-body input { width: 100%; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--sand-deep); font: inherit; font-size: 1rem; background: var(--paper); }
+    .species-body input:focus { outline: none; border-color: var(--sky-deep); box-shadow: 0 0 0 4px var(--sky); }
+    .species-body ul { columns: 3 13rem; column-gap: 24px; margin: 16px 0 0; padding: 0; list-style: none; font-size: .93rem; }
+    .species-body li { padding: 3px 0; break-inside: avoid; }
+
+    footer { margin-top: 90px; border-top: 1px solid var(--sand); background: rgba(237,230,214,.4); }
+    footer .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .9rem; color: rgba(18,48,31,.7); }
+    footer a { color: var(--sky-deep); }
+
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .drop { min-height: 320px; }
+      .result { padding: 22px; }
+      .gh span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./" aria-label="Featherly demo home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1F4D3A"/><path d="M9 23c6-1 11-6 13-14-5 1-10 5-12 11" fill="none" stroke="#FAFAF6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="10.5" r="1.6" fill="#CFE3EE"/></svg>
+        Featherly
+      </a>
+      <a class="gh" href="https://github.com/kharolapiyush/Featherly" target="_blank" rel="noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>View on GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero contours">
+      <div class="wrap">
+        <h1>Discover the bird behind every feather.</h1>
+        <p class="lede">Drop in a photo of a bird and a deep-learning model trained on 200 species will tell you what it most likely is, with its confidence and the top three matches.</p>
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          The model runs in your browser. Your photo is never uploaded.
+        </p>
+
+        <div class="tool" id="tool">
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="sr-only" tabindex="-1" aria-hidden="true" />
+
+          <!-- Empty state: drop zone -->
+          <div class="drop" id="drop">
+            <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/><path d="m14 19.5 3-3 3 3"/><path d="M17 22v-5.5"/><circle cx="9" cy="9" r="2"/></svg>
+            </div>
+            <p class="drop-title" id="drop-title">Drop your bird photograph here</p>
+            <p class="drop-sub">Drag and drop an image or browse your device</p>
+            <button class="btn" id="browse" type="button" style="margin-top:26px">Browse images</button>
+            <p class="drop-hint">Supports JPG, PNG and WEBP, up to 10 MB. You can also paste an image.</p>
+            <p class="error" id="drop-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Selected image -->
+          <div id="selected" hidden>
+            <figure class="preview" id="preview" style="margin:0">
+              <div class="photo light" id="photo">
+                <img id="preview-img" alt="Your selected bird photograph" />
+                <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+                <div class="scan" aria-hidden="true"></div>
+                <div class="status" id="status" role="status" aria-live="polite">
+                  <p id="status-text">Loading the model</p>
+                  <div class="bar" id="status-bar"><span></span></div>
+                </div>
+              </div>
+              <figcaption>
+                <span class="name"><span id="file-name"></span><span class="meta" id="file-meta"></span></span>
+                <span style="display:flex;gap:8px">
+                  <button class="btn btn-ghost" id="replace" type="button">Replace</button>
+                  <button class="btn btn-ghost" id="remove" type="button">Remove</button>
+                </span>
+              </figcaption>
+            </figure>
+            <p class="error" id="select-error" role="alert" hidden></p>
+            <div class="actions">
+              <button class="btn btn-lg" id="identify" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg>
+                <span id="identify-label">Identify bird</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Result -->
+          <div id="result-slot"></div>
+        </div>
+
+        <!-- Optional example photos: list them in samples/samples.json -->
+        <div class="samples" id="samples" hidden>
+          <h2>Or try an example</h2>
+          <div class="sample-grid" id="sample-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="info" aria-labelledby="results-h">
+        <h2 id="results-h">How well it works</h2>
+        <div class="stats">
+          <div class="stat"><b id="stat-species">200</b><span>bird species recognised</span></div>
+          <div class="stat"><b id="stat-acc">73.4%</b><span>correct on 2,374 unseen test photos</span></div>
+          <div class="stat"><b id="stat-top3">88.7%</b><span>with the right answer in the top three</span></div>
+          <div class="stat"><b id="stat-thr">65%</b><span>confidence needed before it names a species</span></div>
+        </div>
+
+        <details class="species-list" id="species-list">
+          <summary>See all species it can recognise</summary>
+          <div class="species-body">
+            <label for="species-filter" class="sr-only">Filter species</label>
+            <input id="species-filter" type="search" placeholder="Filter, e.g. warbler" />
+            <ul id="species-ul"></ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="info" aria-labelledby="how-h">
+        <h2 id="how-h">How it works</h2>
+        <ol class="steps">
+          <li><div><b>Your photo is resized to 224 × 224 pixels</b><p>The same size the model was trained on. This happens in your browser.</p></div></li>
+          <li><div><b>A neural network scores every species</b><p>EfficientNetB0, pre-trained on ImageNet and retrained on about 8,000 bird photos, outputs a probability for each of the 200 species.</p></div></li>
+          <li><div><b>Low-confidence answers are flagged</b><p>If no species reaches the confidence threshold, the page says it isn't sure instead of guessing, and shows its three best guesses.</p></div></li>
+        </ol>
+        <div class="limits">
+          <ul>
+            <li>It only knows its 200 species, mostly North American birds. Any other species, or a photo with no bird, will get a wrong or low-confidence answer.</li>
+            <li>Close-up, sharp photos with the whole bird in view work best.</li>
+            <li>Confidence is the model's own estimate, not a guarantee.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Featherly, an educational deep-learning project.</span>
+      <span>Source code on <a href="https://github.com/kharolapiyush/Featherly" target="_blank" rel="noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+
+  <!-- ONNX Runtime Web runs the exported model with WebAssembly -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+  <script>
+  (() => {
+    "use strict";
+
+    // ---------------- settings ----------------
+    const MODEL_URL = "model/featherly.onnx";
+    const CLASSES_URL = "model/class_names.json";
+    const INFO_URL = "model/model_info.json";
+    const SAMPLES_URL = "samples/samples.json";
+    const SIZE = 224;                    // model input: 224 x 224 RGB, raw 0-255 values
+    const MAX_BYTES = 10 * 1024 * 1024;
+    const MIN_SIDE = 64;
+    const TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const EXTS = [".jpg", ".jpeg", ".png", ".webp"];
+    let threshold = 0.65;               // replaced by model_info.json
+
+    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+
+    const $ = (id) => document.getElementById(id);
+    const els = {
+      drop: $("drop"), dropTitle: $("drop-title"), dropError: $("drop-error"), browse: $("browse"), file: $("file"),
+      selected: $("selected"), preview: $("preview"), photo: $("photo"), img: $("preview-img"),
+      status: $("status"), statusText: $("status-text"), statusBar: $("status-bar"),
+      fileName: $("file-name"), fileMeta: $("file-meta"), replace: $("replace"), remove: $("remove"),
+      selectError: $("select-error"), identify: $("identify"), identifyLabel: $("identify-label"), resultSlot: $("result-slot"),
+    };
+
+    let classNames = [];
+    let session = null;          // ONNX session, created once
+    let sessionPromise = null;
+    let current = null;          // { file, url, image }
+    let busy = false;
+
+    const pretty = (name) => name.replace(/_/g, " ");
+    const pct = (p) => `${(p * 100).toFixed(p >= 0.995 || p < 0.01 ? 0 : 1)}%`;
+    const mb = (b) => `${(b / 1048576).toFixed(b < 1048576 ? 2 : 1)} MB`;
+    const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // ---------------- model loading ----------------
+    async function fetchWithProgress(url, onProgress) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Could not download ${url} (${res.status})`);
+      const total = Number(res.headers.get("content-length")) || 0;
+      if (!res.body || !total) return new Uint8Array(await res.arrayBuffer());
+      const reader = res.body.getReader();
+      const chunks = []; let received = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); received += value.length;
+        onProgress(received / total);
+      }
+      const out = new Uint8Array(received); let pos = 0;
+      for (const c of chunks) { out.set(c, pos); pos += c.length; }
+      return out;
+    }
+
+    function loadModel(onProgress) {
+      if (!sessionPromise) {
+        sessionPromise = (async () => {
+          const bytes = await fetchWithProgress(MODEL_URL, onProgress);
+          session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+          return session;
+        })().catch((err) => { sessionPromise = null; throw err; });
+      }
+      return sessionPromise;
+    }
+
+    // ---------------- preprocessing ----------------
+    // Same steps as training: RGB, stretch to 224x224 (no cropping), values 0-255.
+    // EfficientNet normalises the pixels itself, inside the model.
+    function toTensor(image) {
+      const canvas = document.createElement("canvas");
+      canvas.width = SIZE; canvas.height = SIZE;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(image, 0, 0, SIZE, SIZE);
+      const { data } = ctx.getImageData(0, 0, SIZE, SIZE);   // RGBA bytes
+      const input = new Float32Array(SIZE * SIZE * 3);       // NHWC
+      for (let i = 0, j = 0; i < data.length; i += 4, j += 3) {
+        input[j] = data[i]; input[j + 1] = data[i + 1]; input[j + 2] = data[i + 2];
+      }
+      return new ort.Tensor("float32", input, [1, SIZE, SIZE, 3]);
+    }
+
+    async function predict(image) {
+      const t0 = performance.now();
+      const output = await session.run({ image: toTensor(image) });
+      const probs = output.probabilities.data;
+      const order = Array.from(probs.keys()).sort((a, b) => probs[b] - probs[a]).slice(0, 3);
+      return {
+        top: order.map((i) => ({ name: pretty(classNames[i]), confidence: probs[i] })),
+        ms: Math.round(performance.now() - t0),
+      };
+    }
+
+    // ---------------- validation ----------------
+    function decode(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => resolve({ img, url });
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode")); };
+        img.src = url;
+      });
+    }
+
+    async function validate(file) {
+      const name = (file.name || "image").toLowerCase();
+      const extOk = EXTS.some((e) => name.endsWith(e)) || !name.includes(".");
+      const typeOk = TYPES.includes(file.type) || (file.type === "" && extOk);
+      if (!typeOk) {
+        const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")) : "This file type";
+        throw new Error(`${ext} files aren't supported. Choose a JPG, PNG or WEBP photo.`);
+      }
+      if (file.size === 0) throw new Error("This file is empty. Choose another photo.");
+      if (file.size > MAX_BYTES) throw new Error(`This photo is ${mb(file.size)}. The limit is 10 MB; try a smaller copy.`);
+      let decoded;
+      try { decoded = await decode(file); }
+      catch { throw new Error("This file can't be opened as an image. It may be damaged; try another photo."); }
+      const { naturalWidth: w, naturalHeight: h } = decoded.img;
+      if (Math.min(w, h) < MIN_SIDE) {
+        URL.revokeObjectURL(decoded.url);
+        throw new Error(`This image is only ${w}×${h} pixels. Use a photo at least ${MIN_SIDE} pixels on each side.`);
+      }
+      return decoded;
+    }
+
+    // ---------------- UI state ----------------
+    function showError(el, msg) { el.textContent = msg; el.hidden = !msg; }
+
+    async function accept(files) {
+      if (busy) return;
+      const list = Array.from(files || []);
+      if (!list.length) return;
+      const errEl = current ? els.selectError : els.dropError;
+      if (list.length > 1) return showError(errEl, "Drop one photo at a time.");
+      try {
+        const { img, url } = await validate(list[0]);
+        if (current) URL.revokeObjectURL(current.url);
+        current = { file: list[0], url, image: img };
+        showError(els.dropError, ""); showError(els.selectError, "");
+        els.drop.classList.remove("has-error");
+        els.img.src = url;
+        els.fileName.textContent = list[0].name || "pasted image";
+        els.fileMeta.textContent = `${img.naturalWidth}×${img.naturalHeight}, ${mb(list[0].size)}`;
+        els.resultSlot.innerHTML = "";
+        els.drop.hidden = true; els.selected.hidden = false; els.identify.parentElement.hidden = false;
+        els.identifyLabel.textContent = "Identify bird";
+        loadModel(() => {}).catch(() => {});   // start downloading the model early
+      } catch (err) {
+        showError(errEl, err.message);
+        if (!current) els.drop.classList.add("has-error");
+      }
+    }
+
+    function clearImage() {
+      if (busy) return;
+      if (current) URL.revokeObjectURL(current.url);
+      current = null;
+      els.resultSlot.innerHTML = "";
+      showError(els.selectError, "");
+      els.selected.hidden = true; els.drop.hidden = false;
+      els.file.value = "";
+    }
+
+    function setBusy(on, text, progress) {
+      busy = on;
+      els.preview.classList.toggle("busy", on);
+      els.photo.classList.toggle("active", on);
+      els.status.classList.toggle("show", on);
+      els.identify.disabled = on; els.replace.disabled = on; els.remove.disabled = on;
+      els.identifyLabel.textContent = on ? "Identifying…" : "Identify bird";
+      if (text) els.statusText.textContent = text;
+      els.statusBar.classList.toggle("indeterminate", progress == null);
+      els.statusBar.firstElementChild.style.width = progress == null ? "" : `${Math.round(progress * 100)}%`;
+    }
+
+    async function identify() {
+      if (!current || busy) return;
+      showError(els.selectError, "");
+      try {
+        if (!session) {
+          setBusy(true, "Downloading the model (17 MB, first time only)", 0);
+          await loadModel((p) => setBusy(true, `Downloading the model, ${Math.round(p * 100)}%`, p));
+        }
+        setBusy(true, "Identifying the bird", null);
+        await new Promise((r) => setTimeout(r, 30));     // let the browser paint the status
+        const result = await predict(current.image);
+        setBusy(false);
+        renderResult(result);
+      } catch (err) {
+        setBusy(false);
+        console.error(err);
+        els.identifyLabel.textContent = "Try again";
+        showError(els.selectError, "The model couldn't run in this browser. Check your connection, then try again or use a recent version of Chrome, Edge, Firefox or Safari.");
+      }
+    }
+
+    function renderResult({ top, ms }) {
+      const best = top[0];
+      const identified = best.confidence >= threshold;
+      const bars = top.map((p) => `
+        <li><div class="row"><span>${escapeHtml(p.name)}</span><span class="pct">${pct(p.confidence)}</span></div>
+        <div class="bar"><span data-w="${Math.max(2, p.confidence * 100)}"></span></div></li>`).join("");
+      els.resultSlot.innerHTML = `
+        <section class="result" aria-live="polite">
+          ${identified ? `
+            <p class="kicker">Most likely species</p>
+            <h2 class="species">${escapeHtml(best.name)}</h2>
+            <span class="chip">${pct(best.confidence)} confidence</span>
+          ` : `
+            <h2 class="uncertain-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Not sure about this one</h2>
+            <p class="explain">No species reached ${pct(threshold)} confidence. The bird may be one the model doesn't know, or the photo may be too small, blurred or partly hidden. These are its best guesses:</p>
+          `}
+          <div class="topk"><h3>${identified ? "Top predictions" : "Possible matches"}</h3><ol style="list-style:none;margin:0;padding:0">${bars}</ol></div>
+          <div class="result-foot">
+            <button class="btn btn-outline" type="button" id="again">Identify another photo</button>
+            <span class="small">Ran in your browser in ${ms} ms</span>
+          </div>
+        </section>`;
+      els.identify.parentElement.hidden = true;
+      requestAnimationFrame(() => {
+        els.resultSlot.querySelectorAll("[data-w]").forEach((b) => { b.style.width = b.dataset.w + "%"; });
+        els.resultSlot.firstElementChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      $("again").addEventListener("click", () => { clearImage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
+
+    // ---------------- events ----------------
+    let depth = 0;
+    const hasFiles = (e) => Array.from(e.dataTransfer?.types || []).includes("Files");
+    function wireDrop(target, cls) {
+      target.addEventListener("dragenter", (e) => { if (!hasFiles(e) || busy) return; e.preventDefault(); depth++; target.classList.add(cls); if (target === els.drop) els.dropTitle.textContent = "Release to add your photo"; els.drop.classList.add("active"); });
+      target.addEventListener("dragover", (e) => { if (!hasFiles(e) || busy) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+      target.addEventListener("dragleave", (e) => { if (!hasFiles(e)) return; depth = Math.max(0, depth - 1); if (!depth) reset(target, cls); });
+      target.addEventListener("drop", (e) => { e.preventDefault(); depth = 0; reset(target, cls); accept(e.dataTransfer.files); });
+    }
+    function reset(target, cls) { target.classList.remove(cls); els.drop.classList.remove("active"); els.dropTitle.textContent = "Drop your bird photograph here"; }
+    wireDrop(els.drop, "dragging");
+    wireDrop(els.preview, "dragging");
+
+    els.drop.addEventListener("click", () => els.file.click());
+    els.browse.addEventListener("click", (e) => { e.stopPropagation(); els.file.click(); });
+    els.replace.addEventListener("click", () => els.file.click());
+    els.remove.addEventListener("click", clearImage);
+    els.file.addEventListener("change", () => { accept(els.file.files); els.file.value = ""; });
+    els.identify.addEventListener("click", identify);
+    window.addEventListener("paste", (e) => { if (e.clipboardData?.files?.length) accept(e.clipboardData.files); });
+    // Don't let the browser open a file dropped outside the drop zone.
+    ["dragover", "drop"].forEach((t) => window.addEventListener(t, (e) => { if (hasFiles(e)) e.preventDefault(); }));
+
+    // ---------------- page data ----------------
+    fetch(CLASSES_URL).then((r) => r.json()).then((names) => {
+      classNames = names;
+      const ul = $("species-ul");
+      ul.innerHTML = names.map((n) => `<li>${escapeHtml(pretty(n))}</li>`).join("");
+      $("species-filter").addEventListener("input", (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        ul.querySelectorAll("li").forEach((li) => { li.hidden = q && !li.textContent.toLowerCase().includes(q); });
+      });
+    }).catch(() => showError(els.dropError, "Couldn't load the species list. Reload the page to try again."));
+
+    fetch(INFO_URL).then((r) => r.json()).then((info) => {
+      threshold = info.confidence_threshold;
+      $("stat-species").textContent = info.num_classes;
+      $("stat-acc").textContent = `${(info.test_accuracy * 100).toFixed(1)}%`;
+      $("stat-top3").textContent = `${(info.test_top3_accuracy * 100).toFixed(1)}%`;
+      $("stat-thr").textContent = `${Math.round(info.confidence_threshold * 100)}%`;
+    }).catch(() => {});
+
+    // Example photos are optional: add your own images to docs/samples/ and list them in samples.json:
+    // [{ "file": "robin.jpg", "label": "Garden visitor" }]
+    fetch(SAMPLES_URL).then((r) => (r.ok ? r.json() : [])).then((samples) => {
+      if (!Array.isArray(samples) || !samples.length) return;
+      const grid = $("sample-grid");
+      grid.innerHTML = samples.map((s, i) => `
+        <button class="sample" type="button" data-i="${i}">
+          <img src="samples/${encodeURI(s.file)}" alt="${escapeHtml(s.label || s.file)}" loading="lazy" />
+          <span>${escapeHtml(s.label || s.file)}</span>
+        </button>`).join("");
+      grid.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".sample"); if (!btn || busy) return;
+        const s = samples[Number(btn.dataset.i)];
+        const blob = await (await fetch(`samples/${encodeURI(s.file)}`)).blob();
+        await accept([new File([blob], s.file, { type: blob.type || "image/jpeg" })]);
+        if (current) identify();
+      });
+      $("samples").hidden = false;
+    }).catch(() => {});
+  })();
+  </script>
+</body>
+</html>

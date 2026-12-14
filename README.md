@@ -7,6 +7,19 @@ and the top three matches. The website is branded **Avestra AI**.
 > Status: work in progress. The image model, prediction API and website work end to end.
 > The bird information database (Phase 7) and the Android app are not built yet.
 
+## Live demo
+
+**[kharolapiyush.github.io/Featherly](https://kharolapiyush.github.io/Featherly/)**: try it with your own bird photos.
+
+The demo runs the trained model **entirely in your browser** (ONNX Runtime Web), so photos are never uploaded
+and no server is needed. The first identification downloads the 17 MB model; after that, each prediction takes
+well under a second.
+
+The exported ONNX model gives the same top answer as the original Keras model on all 2,374 test images
+(checked with `ml/export/export_onnx.py --verify`). Browsers resize photos slightly differently from
+TensorFlow, so confidence values in the demo can differ by a point or two, and close-call ("not sure")
+results may list their guesses in a different order.
+
 ## Features
 
 - **Drag-and-drop identification**: drop, browse or paste a photo, preview it, then click *Identify bird*
@@ -63,6 +76,7 @@ so images are prepared identically during training and prediction.
 ```
 Featherly/
 ├── run.bat                  double-click launcher (Windows)
+├── docs/                    GitHub Pages demo (index.html + ONNX model)
 ├── ml/
 │   ├── data/                dataset inspection script and report
 │   ├── training/            train_bird_model.py
@@ -133,6 +147,31 @@ API documentation: http://localhost:8000/docs
 python ml/prediction/predict.py path\to\bird.jpg
 ```
 
+## GitHub Pages demo
+
+The static demo lives in [`docs/`](docs/): one `index.html` plus the model exported to ONNX.
+
+**Publish it:** on GitHub, open **Settings → Pages**, set *Source* to **Deploy from a branch**,
+choose branch **main** and folder **/docs**, then click **Save**. The site appears at
+`https://kharolapiyush.github.io/Featherly/` within a few minutes.
+
+**Preview locally:**
+
+```powershell
+python -m http.server 8090 --directory docs     # then open http://localhost:8090
+```
+
+**After retraining**, re-export the model for the demo and check it against Keras:
+
+```powershell
+python ml/export/export_onnx.py           # writes docs/model/featherly.onnx, class_names.json, model_info.json
+python ml/export/export_onnx.py --verify  # compares ONNX with Keras on the test set
+```
+
+**Example photos (optional):** put your own photos in `docs/samples/` and list them in
+`docs/samples/samples.json`, e.g. `[{ "file": "robin.jpg", "label": "Garden visitor" }]`.
+They appear as clickable examples under the upload area. Only add photos you have the right to publish.
+
 ## API
 
 | Method | Endpoint | Description |
@@ -167,7 +206,8 @@ The full contract is in [`web/API_CONTRACT.md`](web/API_CONTRACT.md).
 - [ ] Bird profile pages backed by the database
 - [ ] Flutter Android app using the same API
 - [ ] Camera capture, user accounts, server-side history
-- [ ] Offline prediction with TensorFlow Lite
+- [x] In-browser demo on GitHub Pages (ONNX Runtime Web)
+- [ ] Offline prediction on Android (TensorFlow Lite)
 
 ## Dataset
 
