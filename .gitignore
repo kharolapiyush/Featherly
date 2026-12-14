@@ -8,9 +8,9 @@ venv/
 .env
 
 # Datasets and models (large; never commit them)
-data/
-datasets/
-archive/
+/data/
+/datasets/
+/archive/
 *.keras
 *.h5
 *.tflite
@@ -25,3 +25,7 @@ build/
 dist/
 .env.local
 .env.*.local
+
+# Training artefacts (keep class_names/metadata/history JSON in git)
+ml/models/checkpoints/
+ml/models/*.log

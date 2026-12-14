@@ -1,0 +1,201 @@
+species,precision,recall,f1,test_images
+Common Tern,0.083,0.083,0.083,12
+Orange crowned Warbler,0.125,0.083,0.1,12
+Brewer Sparrow,0.5,0.083,0.143,12
+American Crow,0.154,0.167,0.16,12
+Grasshopper Sparrow,0.5,0.167,0.25,12
+Brewer Blackbird,0.3,0.25,0.273,12
+Rusty Blackbird,0.375,0.25,0.3,12
+Tennessee Warbler,0.214,0.5,0.3,12
+Forsters Tern,0.429,0.25,0.316,12
+Herring Gull,0.429,0.25,0.316,12
+Mockingbird,0.5,0.25,0.333,12
+Western Wood Pewee,0.333,0.333,0.333,12
+Clay colored Sparrow,0.364,0.333,0.348,12
+Tree Sparrow,0.75,0.25,0.375,12
+Vesper Sparrow,0.28,0.583,0.378,12
+Fish Crow,0.357,0.417,0.385,12
+Myrtle Warbler,0.5,0.333,0.4,12
+Philadelphia Vireo,0.5,0.333,0.4,12
+Savannah Sparrow,0.333,0.5,0.4,12
+Acadian Flycatcher,0.417,0.417,0.417,12
+Elegant Tern,0.417,0.417,0.417,12
+House Sparrow,0.417,0.417,0.417,12
+Warbling Vireo,0.417,0.417,0.417,12
+Northern Waterthrush,0.571,0.333,0.421,12
+California Gull,0.375,0.5,0.429,12
+Least Flycatcher,0.375,0.5,0.429,12
+Slaty backed Gull,0.5,0.4,0.444,10
+Chipping Sparrow,0.321,0.75,0.45,12
+Caspian Tern,0.429,0.5,0.462,12
+Orchard Oriole,0.556,0.417,0.476,12
+Pelagic Cormorant,0.556,0.417,0.476,12
+Shiny Cowbird,0.462,0.5,0.48,12
+Chestnut sided Warbler,0.625,0.417,0.5,12
+Glaucous winged Gull,0.625,0.417,0.5,12
+Song Sparrow,0.625,0.417,0.5,12
+Wilson Warbler,0.625,0.417,0.5,12
+Bank Swallow,0.714,0.417,0.526,12
+Baird Sparrow,0.8,0.4,0.533,10
+Great Grey Shrike,0.5,0.583,0.538,12
+Sayornis,0.5,0.583,0.538,12
+Palm Warbler,0.538,0.583,0.56,12
+Yellow throated Vireo,0.538,0.583,0.56,12
+Loggerhead Shrike,0.667,0.5,0.571,12
+Seaside Sparrow,0.5,0.667,0.571,12
+Field Sparrow,0.474,0.75,0.581,12
+Yellow billed Cuckoo,0.583,0.583,0.583,12
+Cliff Swallow,0.533,0.667,0.593,12
+Red legged Kittiwake,0.667,0.545,0.6,11
+Lincoln Sparrow,0.476,0.833,0.606,12
+Common Raven,0.636,0.583,0.609,12
+Pine Warbler,0.636,0.583,0.609,12
+Swainson Warbler,0.636,0.583,0.609,12
+Western Gull,0.636,0.583,0.609,12
+Nelson Sharp tailed Sparrow,0.571,0.667,0.615,12
+Olive sided Flycatcher,0.529,0.75,0.621,12
+Hooded Warbler,0.857,0.5,0.632,12
+Long tailed Jaeger,0.857,0.5,0.632,12
+Belted Kingfisher,0.7,0.583,0.636,12
+Artic Tern,0.615,0.667,0.64,12
+Brandt Cormorant,0.615,0.667,0.64,12
+Bewick Wren,0.667,0.667,0.667,12
+Red eyed Vireo,0.667,0.667,0.667,12
+Rhinoceros Auklet,0.636,0.7,0.667,10
+Sage Thrasher,0.556,0.833,0.667,12
+White throated Sparrow,0.778,0.583,0.667,12
+Yellow bellied Flycatcher,0.667,0.667,0.667,12
+House Wren,0.643,0.75,0.692,12
+Pomarine Jaeger,0.643,0.75,0.692,12
+Baltimore Oriole,0.727,0.667,0.696,12
+Henslow Sparrow,0.727,0.667,0.696,12
+Northern Fulmar,0.727,0.667,0.696,12
+Barn Swallow,0.875,0.583,0.7,12
+Boat tailed Grackle,0.875,0.583,0.7,12
+Canada Warbler,0.875,0.583,0.7,12
+Mangrove Cuckoo,0.778,0.636,0.7,11
+Blue headed Vireo,0.625,0.833,0.714,12
+Ring billed Gull,0.625,0.833,0.714,12
+Black Tern,0.692,0.75,0.72,12
+Black footed Albatross,0.692,0.75,0.72,12
+Great Crested Flycatcher,0.692,0.75,0.72,12
+Laysan Albatross,0.692,0.75,0.72,12
+Pine Grosbeak,0.692,0.75,0.72,12
+Tropical Kingbird,0.692,0.75,0.72,12
+Blue winged Warbler,0.8,0.667,0.727,12
+White eyed Vireo,0.8,0.667,0.727,12
+Black throated Sparrow,1.0,0.583,0.737,12
+Ruby throated Hummingbird,1.0,0.583,0.737,12
+Least Tern,0.75,0.75,0.75,12
+Pigeon Guillemot,0.75,0.75,0.75,12
+Blue Grosbeak,0.647,0.917,0.759,12
+Mourning Warbler,0.647,0.917,0.759,12
+Nashville Warbler,0.647,0.917,0.759,12
+Bohemian Waxwing,0.889,0.667,0.762,12
+Hooded Oriole,0.889,0.667,0.762,12
+Horned Grebe,0.889,0.667,0.762,12
+Yellow breasted Chat,0.889,0.667,0.762,12
+Louisiana Waterthrush,0.714,0.833,0.769,12
+Sooty Albatross,0.714,0.833,0.769,12
+American Pipit,0.818,0.75,0.783,12
+Black billed Cuckoo,0.818,0.75,0.783,12
+Black capped Vireo,0.75,0.818,0.783,11
+White necked Raven,0.818,0.75,0.783,12
+Carolina Wren,0.769,0.833,0.8,12
+Eared Grebe,0.769,0.833,0.8,12
+Gray Kingbird,0.769,0.833,0.8,12
+Marsh Wren,0.769,0.833,0.8,12
+Nighthawk,0.667,1.0,0.8,12
+Ovenbird,0.769,0.833,0.8,12
+Rock Wren,0.769,0.833,0.8,12
+Rufous Hummingbird,0.769,0.833,0.8,12
+Scarlet Tanager,1.0,0.667,0.8,12
+Whip poor Will,0.8,0.8,0.8,10
+White crowned Sparrow,0.769,0.833,0.8,12
+Anna Hummingbird,0.733,0.917,0.815,12
+Prothonotary Warbler,0.733,0.917,0.815,12
+Yellow Warbler,0.733,0.917,0.815,12
+Cerulean Warbler,0.9,0.75,0.818,12
+Le Conte Sparrow,0.9,0.75,0.818,12
+Pacific Loon,0.706,1.0,0.828,12
+Scott Oriole,0.706,1.0,0.828,12
+Common Yellowthroat,0.833,0.833,0.833,12
+Cedar Waxwing,0.786,0.917,0.846,12
+Indigo Bunting,0.786,0.917,0.846,12
+Ivory Gull,0.786,0.917,0.846,12
+Cactus Wren,1.0,0.75,0.857,12
+Chuck will Widow,1.0,0.75,0.857,12
+Dark eyed Junco,0.75,1.0,0.857,12
+Parakeet Auklet,0.9,0.818,0.857,11
+Worm eating Warbler,0.75,1.0,0.857,12
+Bobolink,0.909,0.833,0.87,12
+Cape Glossy Starling,0.909,0.833,0.87,12
+Eastern Towhee,0.909,0.833,0.87,12
+Green tailed Towhee,0.909,0.833,0.87,12
+Lazuli Bunting,0.909,0.833,0.87,12
+Painted Bunting,0.909,0.833,0.87,12
+Purple Finch,0.909,0.833,0.87,12
+Winter Wren,0.909,0.833,0.87,12
+American Goldfinch,0.846,0.917,0.88,12
+Bronzed Cowbird,0.846,0.917,0.88,12
+Groove billed Ani,0.846,0.917,0.88,12
+Harris Sparrow,0.846,0.917,0.88,12
+American Redstart,1.0,0.833,0.909,12
+Bay breasted Warbler,1.0,0.833,0.909,12
+Brown Thrasher,1.0,0.833,0.909,12
+Clark Nutcracker,1.0,0.833,0.909,12
+Florida Jay,1.0,0.833,0.909,12
+Green Kingfisher,1.0,0.833,0.909,12
+Magnolia Warbler,1.0,0.833,0.909,12
+Red headed Woodpecker,1.0,0.833,0.909,12
+Black throated Blue Warbler,0.917,0.917,0.917,12
+Golden winged Warbler,0.917,0.917,0.917,12
+Gray crowned Rosy Finch,0.917,0.917,0.917,12
+Heermann Gull,0.917,0.917,0.917,12
+Kentucky Warbler,0.917,0.917,0.917,12
+Red bellied Woodpecker,0.917,0.917,0.917,12
+Ringed Kingfisher,0.917,0.917,0.917,12
+Scissor tailed Flycatcher,0.917,0.917,0.917,12
+Vermilion Flycatcher,0.917,0.917,0.917,12
+Yellow headed Blackbird,0.917,0.917,0.917,12
+Black and white Warbler,0.857,1.0,0.923,12
+Geococcyx,0.857,1.0,0.923,12
+Northern Flicker,0.857,1.0,0.923,12
+Pied Kingfisher,0.857,1.0,0.923,12
+Pileated Woodpecker,0.857,1.0,0.923,12
+Red cockaded Woodpecker,0.857,1.0,0.923,12
+Tree Swallow,0.857,1.0,0.923,12
+Least Auklet,1.0,0.889,0.941,9
+Spotted Catbird,1.0,0.889,0.941,9
+American Three toed Woodpecker,1.0,0.9,0.947,10
+Crested Auklet,0.9,1.0,0.947,9
+Red faced Cormorant,1.0,0.909,0.952,11
+Cape May Warbler,1.0,0.917,0.957,12
+Cardinal,1.0,0.917,0.957,12
+Downy Woodpecker,1.0,0.917,0.957,12
+European Goldfinch,1.0,0.917,0.957,12
+Green Jay,1.0,0.917,0.957,12
+Hooded Merganser,1.0,0.917,0.957,12
+Pied billed Grebe,1.0,0.917,0.957,12
+Red winged Blackbird,1.0,0.917,0.957,12
+Western Grebe,1.0,0.917,0.957,12
+Western Meadowlark,1.0,0.917,0.957,12
+Blue Jay,0.923,1.0,0.96,12
+Brown Pelican,0.923,1.0,0.96,12
+Evening Grosbeak,0.923,1.0,0.96,12
+Frigatebird,0.923,1.0,0.96,12
+Gray Catbird,0.923,1.0,0.96,12
+Horned Lark,0.923,1.0,0.96,12
+Horned Puffin,0.923,1.0,0.96,12
+Prairie Warbler,0.923,1.0,0.96,12
+Summer Tanager,0.923,1.0,0.96,12
+Brown Creeper,1.0,1.0,1.0,12
+Fox Sparrow,1.0,1.0,1.0,12
+Gadwall,1.0,1.0,1.0,12
+Green Violetear,1.0,1.0,1.0,12
+Mallard,1.0,1.0,1.0,12
+Red breasted Merganser,1.0,1.0,1.0,12
+Rose breasted Grosbeak,1.0,1.0,1.0,12
+White Pelican,1.0,1.0,1.0,10
+White breasted Kingfisher,1.0,1.0,1.0,12
+White breasted Nuthatch,1.0,1.0,1.0,12

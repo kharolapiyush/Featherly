@@ -1,0 +1,206 @@
+                                precision    recall  f1-score   support
+
+            Acadian Flycatcher      0.417     0.417     0.417        12
+                 American Crow      0.154     0.167     0.160        12
+            American Goldfinch      0.846     0.917     0.880        12
+                American Pipit      0.818     0.750     0.783        12
+             American Redstart      1.000     0.833     0.909        12
+American Three toed Woodpecker      1.000     0.900     0.947        10
+              Anna Hummingbird      0.733     0.917     0.815        12
+                    Artic Tern      0.615     0.667     0.640        12
+                 Baird Sparrow      0.800     0.400     0.533        10
+              Baltimore Oriole      0.727     0.667     0.696        12
+                  Bank Swallow      0.714     0.417     0.526        12
+                  Barn Swallow      0.875     0.583     0.700        12
+          Bay breasted Warbler      1.000     0.833     0.909        12
+             Belted Kingfisher      0.700     0.583     0.636        12
+                   Bewick Wren      0.667     0.667     0.667        12
+                    Black Tern      0.692     0.750     0.720        12
+       Black and white Warbler      0.857     1.000     0.923        12
+           Black billed Cuckoo      0.818     0.750     0.783        12
+            Black capped Vireo      0.750     0.818     0.783        11
+        Black footed Albatross      0.692     0.750     0.720        12
+   Black throated Blue Warbler      0.917     0.917     0.917        12
+        Black throated Sparrow      1.000     0.583     0.737        12
+                 Blue Grosbeak      0.647     0.917     0.759        12
+                      Blue Jay      0.923     1.000     0.960        12
+             Blue headed Vireo      0.625     0.833     0.714        12
+           Blue winged Warbler      0.800     0.667     0.727        12
+           Boat tailed Grackle      0.875     0.583     0.700        12
+                      Bobolink      0.909     0.833     0.870        12
+              Bohemian Waxwing      0.889     0.667     0.762        12
+              Brandt Cormorant      0.615     0.667     0.640        12
+              Brewer Blackbird      0.300     0.250     0.273        12
+                Brewer Sparrow      0.500     0.083     0.143        12
+               Bronzed Cowbird      0.846     0.917     0.880        12
+                 Brown Creeper      1.000     1.000     1.000        12
+                 Brown Pelican      0.923     1.000     0.960        12
+                Brown Thrasher      1.000     0.833     0.909        12
+                   Cactus Wren      1.000     0.750     0.857        12
+               California Gull      0.375     0.500     0.429        12
+                Canada Warbler      0.875     0.583     0.700        12
+          Cape Glossy Starling      0.909     0.833     0.870        12
+              Cape May Warbler      1.000     0.917     0.957        12
+                      Cardinal      1.000     0.917     0.957        12
+                 Carolina Wren      0.769     0.833     0.800        12
+                  Caspian Tern      0.429     0.500     0.462        12
+                 Cedar Waxwing      0.786     0.917     0.846        12
+              Cerulean Warbler      0.900     0.750     0.818        12
+        Chestnut sided Warbler      0.625     0.417     0.500        12
+              Chipping Sparrow      0.321     0.750     0.450        12
+              Chuck will Widow      1.000     0.750     0.857        12
+              Clark Nutcracker      1.000     0.833     0.909        12
+          Clay colored Sparrow      0.364     0.333     0.348        12
+                 Cliff Swallow      0.533     0.667     0.593        12
+                  Common Raven      0.636     0.583     0.609        12
+                   Common Tern      0.083     0.083     0.083        12
+           Common Yellowthroat      0.833     0.833     0.833        12
+                Crested Auklet      0.900     1.000     0.947         9
+               Dark eyed Junco      0.750     1.000     0.857        12
+              Downy Woodpecker      1.000     0.917     0.957        12
+                   Eared Grebe      0.769     0.833     0.800        12
+                Eastern Towhee      0.909     0.833     0.870        12
+                  Elegant Tern      0.417     0.417     0.417        12
+            European Goldfinch      1.000     0.917     0.957        12
+              Evening Grosbeak      0.923     1.000     0.960        12
+                 Field Sparrow      0.474     0.750     0.581        12
+                     Fish Crow      0.357     0.417     0.385        12
+                   Florida Jay      1.000     0.833     0.909        12
+                 Forsters Tern      0.429     0.250     0.316        12
+                   Fox Sparrow      1.000     1.000     1.000        12
+                   Frigatebird      0.923     1.000     0.960        12
+                       Gadwall      1.000     1.000     1.000        12
+                     Geococcyx      0.857     1.000     0.923        12
+          Glaucous winged Gull      0.625     0.417     0.500        12
+         Golden winged Warbler      0.917     0.917     0.917        12
+           Grasshopper Sparrow      0.500     0.167     0.250        12
+                  Gray Catbird      0.923     1.000     0.960        12
+                 Gray Kingbird      0.769     0.833     0.800        12
+       Gray crowned Rosy Finch      0.917     0.917     0.917        12
+      Great Crested Flycatcher      0.692     0.750     0.720        12
+             Great Grey Shrike      0.500     0.583     0.538        12
+                     Green Jay      1.000     0.917     0.957        12
+              Green Kingfisher      1.000     0.833     0.909        12
+               Green Violetear      1.000     1.000     1.000        12
+           Green tailed Towhee      0.909     0.833     0.870        12
+             Groove billed Ani      0.846     0.917     0.880        12
+                Harris Sparrow      0.846     0.917     0.880        12
+                 Heermann Gull      0.917     0.917     0.917        12
+               Henslow Sparrow      0.727     0.667     0.696        12
+                  Herring Gull      0.429     0.250     0.316        12
+              Hooded Merganser      1.000     0.917     0.957        12
+                 Hooded Oriole      0.889     0.667     0.762        12
+                Hooded Warbler      0.857     0.500     0.632        12
+                  Horned Grebe      0.889     0.667     0.762        12
+                   Horned Lark      0.923     1.000     0.960        12
+                 Horned Puffin      0.923     1.000     0.960        12
+                 House Sparrow      0.417     0.417     0.417        12
+                    House Wren      0.643     0.750     0.692        12
+                Indigo Bunting      0.786     0.917     0.846        12
+                    Ivory Gull      0.786     0.917     0.846        12
+              Kentucky Warbler      0.917     0.917     0.917        12
+              Laysan Albatross      0.692     0.750     0.720        12
+                Lazuli Bunting      0.909     0.833     0.870        12
+              Le Conte Sparrow      0.900     0.750     0.818        12
+                  Least Auklet      1.000     0.889     0.941         9
+              Least Flycatcher      0.375     0.500     0.429        12
+                    Least Tern      0.750     0.750     0.750        12
+               Lincoln Sparrow      0.476     0.833     0.606        12
+             Loggerhead Shrike      0.667     0.500     0.571        12
+            Long tailed Jaeger      0.857     0.500     0.632        12
+         Louisiana Waterthrush      0.714     0.833     0.769        12
+              Magnolia Warbler      1.000     0.833     0.909        12
+                       Mallard      1.000     1.000     1.000        12
+               Mangrove Cuckoo      0.778     0.636     0.700        11
+                    Marsh Wren      0.769     0.833     0.800        12
+                   Mockingbird      0.500     0.250     0.333        12
+              Mourning Warbler      0.647     0.917     0.759        12
+                Myrtle Warbler      0.500     0.333     0.400        12
+             Nashville Warbler      0.647     0.917     0.759        12
+   Nelson Sharp tailed Sparrow      0.571     0.667     0.615        12
+                     Nighthawk      0.667     1.000     0.800        12
+              Northern Flicker      0.857     1.000     0.923        12
+               Northern Fulmar      0.727     0.667     0.696        12
+          Northern Waterthrush      0.571     0.333     0.421        12
+        Olive sided Flycatcher      0.529     0.750     0.621        12
+        Orange crowned Warbler      0.125     0.083     0.100        12
+                Orchard Oriole      0.556     0.417     0.476        12
+                      Ovenbird      0.769     0.833     0.800        12
+                  Pacific Loon      0.706     1.000     0.828        12
+               Painted Bunting      0.909     0.833     0.870        12
+                  Palm Warbler      0.538     0.583     0.560        12
+               Parakeet Auklet      0.900     0.818     0.857        11
+             Pelagic Cormorant      0.556     0.417     0.476        12
+            Philadelphia Vireo      0.500     0.333     0.400        12
+               Pied Kingfisher      0.857     1.000     0.923        12
+             Pied billed Grebe      1.000     0.917     0.957        12
+              Pigeon Guillemot      0.750     0.750     0.750        12
+           Pileated Woodpecker      0.857     1.000     0.923        12
+                 Pine Grosbeak      0.692     0.750     0.720        12
+                  Pine Warbler      0.636     0.583     0.609        12
+               Pomarine Jaeger      0.643     0.750     0.692        12
+               Prairie Warbler      0.923     1.000     0.960        12
+          Prothonotary Warbler      0.733     0.917     0.815        12
+                  Purple Finch      0.909     0.833     0.870        12
+        Red bellied Woodpecker      0.917     0.917     0.917        12
+        Red breasted Merganser      1.000     1.000     1.000        12
+       Red cockaded Woodpecker      0.857     1.000     0.923        12
+                Red eyed Vireo      0.667     0.667     0.667        12
+           Red faced Cormorant      1.000     0.909     0.952        11
+         Red headed Woodpecker      1.000     0.833     0.909        12
+          Red legged Kittiwake      0.667     0.545     0.600        11
+          Red winged Blackbird      1.000     0.917     0.957        12
+             Rhinoceros Auklet      0.636     0.700     0.667        10
+              Ring billed Gull      0.625     0.833     0.714        12
+             Ringed Kingfisher      0.917     0.917     0.917        12
+                     Rock Wren      0.769     0.833     0.800        12
+        Rose breasted Grosbeak      1.000     1.000     1.000        12
+     Ruby throated Hummingbird      1.000     0.583     0.737        12
+            Rufous Hummingbird      0.769     0.833     0.800        12
+               Rusty Blackbird      0.375     0.250     0.300        12
+                 Sage Thrasher      0.556     0.833     0.667        12
+              Savannah Sparrow      0.333     0.500     0.400        12
+                      Sayornis      0.500     0.583     0.538        12
+               Scarlet Tanager      1.000     0.667     0.800        12
+     Scissor tailed Flycatcher      0.917     0.917     0.917        12
+                  Scott Oriole      0.706     1.000     0.828        12
+               Seaside Sparrow      0.500     0.667     0.571        12
+                 Shiny Cowbird      0.462     0.500     0.480        12
+             Slaty backed Gull      0.500     0.400     0.444        10
+                  Song Sparrow      0.625     0.417     0.500        12
+               Sooty Albatross      0.714     0.833     0.769        12
+               Spotted Catbird      1.000     0.889     0.941         9
+                Summer Tanager      0.923     1.000     0.960        12
+              Swainson Warbler      0.636     0.583     0.609        12
+             Tennessee Warbler      0.214     0.500     0.300        12
+                  Tree Sparrow      0.750     0.250     0.375        12
+                  Tree Swallow      0.857     1.000     0.923        12
+             Tropical Kingbird      0.692     0.750     0.720        12
+          Vermilion Flycatcher      0.917     0.917     0.917        12
+                Vesper Sparrow      0.280     0.583     0.378        12
+                Warbling Vireo      0.417     0.417     0.417        12
+                 Western Grebe      1.000     0.917     0.957        12
+                  Western Gull      0.636     0.583     0.609        12
+            Western Meadowlark      1.000     0.917     0.957        12
+            Western Wood Pewee      0.333     0.333     0.333        12
+                Whip poor Will      0.800     0.800     0.800        10
+                 White Pelican      1.000     1.000     1.000        10
+     White breasted Kingfisher      1.000     1.000     1.000        12
+       White breasted Nuthatch      1.000     1.000     1.000        12
+         White crowned Sparrow      0.769     0.833     0.800        12
+              White eyed Vireo      0.800     0.667     0.727        12
+            White necked Raven      0.818     0.750     0.783        12
+        White throated Sparrow      0.778     0.583     0.667        12
+                Wilson Warbler      0.625     0.417     0.500        12
+                   Winter Wren      0.909     0.833     0.870        12
+           Worm eating Warbler      0.750     1.000     0.857        12
+                Yellow Warbler      0.733     0.917     0.815        12
+     Yellow bellied Flycatcher      0.667     0.667     0.667        12
+          Yellow billed Cuckoo      0.583     0.583     0.583        12
+          Yellow breasted Chat      0.889     0.667     0.762        12
+       Yellow headed Blackbird      0.917     0.917     0.917        12
+         Yellow throated Vireo      0.538     0.583     0.560        12
+
+                      accuracy                          0.734      2374
+                     macro avg      0.751     0.735     0.732      2374
+                  weighted avg      0.750     0.734     0.732      2374

@@ -1,3 +1,6 @@
-# Phase 1 only. TensorFlow and the rest are added in Phase 3/5.
+# ML code (Phases 1-6). Python 3.13, TensorFlow 2.22 (CPU on native Windows).
 numpy>=2.0
 pillow>=10.0
+tensorflow>=2.20
+scikit-learn>=1.5
+matplotlib>=3.8

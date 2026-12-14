@@ -1,0 +1,71 @@
+{
+  "model_name": "featherly_efficientnetb0",
+  "model_version": "efficientnetb0-20261214",
+  "created_utc": "2026-12-14T17:53:56+00:00",
+  "architecture": "EfficientNetB0 (ImageNet weights) + GlobalAveragePooling + Dropout(0.3) + Dense softmax",
+  "framework": "TensorFlow 2.22.0",
+  "input": {
+    "size": [
+      224,
+      224
+    ],
+    "channels": 3,
+    "color": "RGB",
+    "pixel_range": "0-255 float32 (no /255; EfficientNet rescales internally)",
+    "resize": "bilinear with antialias, aspect ratio not preserved",
+    "preprocessing_function": "ml/featherly_ml/preprocessing.py:decode_and_resize"
+  },
+  "num_classes": 200,
+  "class_names_file": "class_names.json",
+  "dataset": {
+    "path": "archive",
+    "train_images_used": 8030,
+    "validation_images": 1383,
+    "validation_fraction": 0.15,
+    "excluded_train_files": [
+      "Pigeon_Guillemot/Pigeon_Guillemot_0081_40339.jpg"
+    ],
+    "split_seed": 42
+  },
+  "training": {
+    "batch_size": 32,
+    "head_epochs_run": 15,
+    "finetune_epochs_run": 4,
+    "finetune_layers": 60,
+    "head_lr": 0.001,
+    "finetune_lr": 0.0001,
+    "device": "CPU",
+    "training_seconds": 3286
+  },
+  "metrics": {
+    "train_accuracy": 0.9534246325492859,
+    "train_loss": 0.2665667235851288,
+    "val_accuracy": 0.7180043458938599,
+    "val_top3_accuracy": 0.8778018951416016,
+    "val_loss": 1.0332046747207642,
+    "test_accuracy": 0.7342038753159225,
+    "test_top3_accuracy": 0.8866891322662174,
+    "test_macro_f1": 0.7324251551483272,
+    "test_images": 2374
+  },
+  "selected_checkpoint": {
+    "file": "stage 1 (head only), epoch 13 of 15",
+    "reason": "Fine-tuning (stage 2) did not improve validation accuracy (0.7187 vs 0.7180, 1 image) and increased validation loss (1.166 vs 1.033) and over-confidence (mean confidence 0.806 vs 0.695). Chosen on validation data only.",
+    "finetuned_model_kept_as": "featherly_bird_model_finetuned.keras"
+  },
+  "confidence_threshold": {
+    "value": 0.65,
+    "chosen_on": "validation split",
+    "rule": "lowest threshold with >= 90% accuracy on accepted validation images",
+    "validation": {
+      "threshold": 0.65,
+      "coverage": 0.5784526391901663,
+      "accuracy_when_accepted": 0.9075
+    },
+    "test": {
+      "threshold": 0.65,
+      "coverage": 0.5918281381634373,
+      "accuracy_when_accepted": 0.9231316725978648
+    }
+  }
+}

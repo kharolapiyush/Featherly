@@ -1,0 +1,8 @@
+# Backend API. Install into the same venv as the ML code:
+#   python -m pip install -r backend/requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9   # needed by FastAPI to receive file uploads
+pillow>=10.0
+tensorflow>=2.20
+numpy>=2.0
