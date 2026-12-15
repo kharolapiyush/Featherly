@@ -32,3 +32,9 @@ ml/models/*.log
 
 # Local tool settings
 .claude/
+
+# backbone comparison feature cache (large, regenerable)
+ml/experiments/cache/
+
+# species info download cache
+species/.cache/

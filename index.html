@@ -125,6 +125,22 @@
     .topk li:not(:first-child) .bar > span { background: rgba(111,143,85,.75); }
     .result-foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 26px; }
     .small { font-size: .82rem; color: rgba(18,48,31,.55); }
+    .sci { margin: 4px 0 0; font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: rgba(18,48,31,.78); }
+    .about { margin: 18px 0 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; color: rgba(18,48,31,.85); max-width: 40em; }
+    .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 20px 0 0; }
+    .glance div { padding: 12px 15px; border-radius: 16px; background: var(--paper); }
+    .glance dt { font-size: .78rem; font-weight: 500; color: rgba(18,48,31,.6); }
+    .glance dd { margin: 3px 0 0; font-size: .95rem; line-height: 1.4; color: var(--forest-deep); }
+    .glance dd span { display: block; color: rgba(18,48,31,.7); }
+    .rarity { margin: 20px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--paper); }
+    .rarity-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: .78rem; font-weight: 500; color: rgba(18,48,31,.6); }
+    .rarity-level { margin: 4px 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: var(--forest); }
+    .rarity-meaning { margin: 0; font-size: .95rem; color: rgba(18,48,31,.75); }
+    .meter { display: flex; gap: 4px; margin-top: 12px; }
+    .meter span { flex: 1; height: 10px; border-radius: 999px; }
+    .meter-ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: rgba(18,48,31,.55); }
+    .sources { margin: 14px 0 0; font-size: .82rem; color: rgba(18,48,31,.6); }
+    .sources a { color: var(--forest); }
 
     /* ---------- samples ---------- */
     .samples { margin-top: 30px; }
@@ -308,7 +324,8 @@
     const CLASSES_URL = "model/class_names.json";
     const INFO_URL = "model/model_info.json";
     const SAMPLES_URL = "samples/samples.json";
-    const SIZE = 224;                    // model input: 224 x 224 RGB, raw 0-255 values
+    const BIRDS_URL = "species/birds.json";   // facts from Wikidata + Wikipedia
+    let SIZE = 224;                      // model input size (raw 0-255 RGB); replaced by model_info.json
     const MAX_BYTES = 10 * 1024 * 1024;
     const MIN_SIDE = 64;
     const TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -327,6 +344,7 @@
     };
 
     let classNames = [];
+    let birds = [];                     // species facts, same order as classNames
     let session = null;          // ONNX session, created once
     let sessionPromise = null;
     let current = null;          // { file, url, image }
@@ -391,7 +409,7 @@
       const probs = output.probabilities.data;
       const order = Array.from(probs.keys()).sort((a, b) => probs[b] - probs[a]).slice(0, 3);
       return {
-        top: order.map((i) => ({ name: pretty(classNames[i]), confidence: probs[i] })),
+        top: order.map((i) => ({ index: i, name: pretty(classNames[i]), confidence: probs[i] })),
         ms: Math.round(performance.now() - t0),
       };
     }
@@ -499,9 +517,67 @@
       }
     }
 
+    // Rarity from the IUCN Red List category (a worldwide measure). IUCN puts
+    // "widespread and abundant" species in Least Concern; VU/EN/CR mean a small
+    // population, small range or fast decline. [category, rarity, meaning]
+    const IUCN = {
+      LC: ["Least Concern", "Not rare", "Widespread and abundant; not at risk of extinction"],
+      NT: ["Near Threatened", "Of some concern", "Close to qualifying as threatened, often because numbers are falling"],
+      VU: ["Vulnerable", "Rare or declining", "High risk of extinction in the wild"],
+      EN: ["Endangered", "Very rare", "Very high risk of extinction in the wild"],
+      CR: ["Critically Endangered", "Extremely rare", "Extremely high risk of extinction in the wild"],
+      EW: ["Extinct in the Wild", "Extinct in the wild", "Survives only in captivity"],
+      EX: ["Extinct", "Extinct", "No individuals remain"],
+      DD: ["Data Deficient", "Unknown", "Not enough data to assess"],
+    };
+    const SCALE = ["LC", "NT", "VU", "EN", "CR"];
+    const SCALE_COLOURS = ["#6f8f55", "#d9b84a", "#e08a3c", "#d0582f", "#a8321f"];
+
+    function rarityMeter(code) {
+      const [category, level, meaning] = IUCN[code] || [code, "Unknown", ""];
+      const pos = SCALE.indexOf(code);
+      const bar = pos < 0 ? "" : `
+        <div class="meter" role="img" aria-label="Rarity scale: ${pos + 1} of 5, ${category}">
+          ${SCALE.map((c, i) => `<span style="background:${i === pos ? SCALE_COLOURS[i] : "rgba(217,207,184,.6)"}"></span>`).join("")}
+        </div>
+        <div class="meter-ends"><span>Common</span><span>Extremely rare</span></div>`;
+      return `<div class="rarity">
+        <div class="rarity-head"><span>How rare is it? (IUCN Red List, worldwide)</span><span>${category}</span></div>
+        <p class="rarity-level">${level}</p>
+        <p class="rarity-meaning">${meaning}</p>${bar}
+      </div>`;
+    }
+    const years = (n) => `${Number.isInteger(n) ? n : n.toFixed(1)} years`;
+    const shorten = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
+
+    function speciesFacts(b) {
+      if (!b) return "";
+      const items = [];
+      const life = b.lifespan;
+      if (life && (life.typical_years || life.max_recorded_years || life.text)) {
+        items.push(["Lifespan", [
+          life.typical_years ? `Typically about ${years(life.typical_years)}` : "",
+          life.max_recorded_years ? `Oldest on record: <b>${years(life.max_recorded_years)}</b>${
+            life.max_recorded_in === "wild" ? " (in the wild)" : life.max_recorded_in === "captivity" ? " (in captivity)" : ""}` : "",
+          life.text ? `<span style="margin-top:4px;font-family:var(--serif)">“${escapeHtml(life.text)}”</span>` : "",
+        ].join("")]);
+      }
+      if (b.family) items.push(["Family", `${escapeHtml(b.family)}${b.order ? `<span>Order ${escapeHtml(b.order)}</span>` : ""}`]);
+      if (b.distribution) items.push(["Where it lives", escapeHtml(shorten(b.distribution, 200))]);
+      const wiki = (b.sources || []).find((s) => s.url && s.url.includes("wikipedia.org"));
+      return `
+        ${b.description ? `<p class="about">${escapeHtml(shorten(b.description, 420))}</p>` : ""}
+        ${b.conservation_status ? rarityMeter(b.conservation_status.code) : ""}
+        ${items.length ? `<dl class="glance">${items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
+        <p class="sources">Facts from ${(b.sources || []).filter((s) => s.url).map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.name.split(" (")[0])}</a>`).join(", ")}.
+          ${wiki ? "Text excerpts: Wikipedia, CC BY-SA 4.0." : ""}</p>`;
+    }
+
     function renderResult({ top, ms }) {
       const best = top[0];
       const identified = best.confidence >= threshold;
+      const bird = identified ? birds[best.index] : null;
+      top.forEach((p) => { if (birds[p.index]) p.name = birds[p.index].common_name; });
       const bars = top.map((p) => `
         <li><div class="row"><span>${escapeHtml(p.name)}</span><span class="pct">${pct(p.confidence)}</span></div>
         <div class="bar"><span data-w="${Math.max(2, p.confidence * 100)}"></span></div></li>`).join("");
@@ -510,7 +586,9 @@
           ${identified ? `
             <p class="kicker">Most likely species</p>
             <h2 class="species">${escapeHtml(best.name)}</h2>
+            ${bird && bird.scientific_name ? `<p class="sci">${escapeHtml(bird.scientific_name)}</p>` : ""}
             <span class="chip">${pct(best.confidence)} confidence</span>
+            ${speciesFacts(bird)}
           ` : `
             <h2 class="uncertain-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Not sure about this one</h2>
             <p class="explain">No species reached ${pct(threshold)} confidence. The bird may be one the model doesn't know, or the photo may be too small, blurred or partly hidden. These are its best guesses:</p>
@@ -563,8 +641,15 @@
       });
     }).catch(() => showError(els.dropError, "Couldn't load the species list. Reload the page to try again."));
 
+    fetch(BIRDS_URL).then((r) => (r.ok ? r.json() : [])).then((list) => {
+      birds = list;
+      const items = $("species-ul").querySelectorAll("li");
+      list.forEach((bird, i) => { if (items[i]) items[i].textContent = bird.common_name; });
+    }).catch(() => {});
+
     fetch(INFO_URL).then((r) => r.json()).then((info) => {
       threshold = info.confidence_threshold;
+      if (info.input_size) SIZE = info.input_size[0];
       $("stat-species").textContent = info.num_classes;
       $("stat-acc").textContent = `${(info.test_accuracy * 100).toFixed(1)}%`;
       $("stat-top3").textContent = `${(info.test_top3_accuracy * 100).toFixed(1)}%`;

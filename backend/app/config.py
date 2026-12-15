@@ -14,6 +14,9 @@ def _env(name: str, default: str) -> str:
 ML_DIR = Path(_env("FEATHERLY_ML_DIR", str(PROJECT_ROOT / "ml")))
 MODEL_DIR = Path(_env("FEATHERLY_MODEL_DIR", str(ML_DIR / "models")))
 
+# Species information (built by species/build_species_info.py).
+BIRDS_FILE = Path(_env("FEATHERLY_BIRDS_FILE", str(PROJECT_ROOT / "species" / "birds.json")))
+
 # Comma-separated list of website origins allowed to call the API.
 CORS_ORIGINS = [o.strip() for o in _env("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
 

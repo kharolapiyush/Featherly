@@ -1,6 +1,7 @@
 import { CircleHelp, ImageOff, RotateCcw } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { PredictResponse, Prediction } from "../../types/bird";
+import { AtAGlance } from "../bird/AtAGlance";
 import { ConservationBadge } from "../bird/ConservationBadge";
 import { FavouriteButton } from "../bird/FavouriteButton";
 import { DemoNotice } from "../DemoNotice";
@@ -101,6 +102,12 @@ export function ResultPanel({ result, onTryAnother }: ResultPanelProps) {
             <p className="mt-5 max-w-prose font-serif text-lg leading-relaxed text-forest-deep/85">
               {result.bird.description}
             </p>
+          )}
+
+          {result.bird && (
+            <div className="mt-6">
+              <AtAGlance bird={result.bird} />
+            </div>
           )}
 
           <div className="mt-7 border-t border-sand pt-6">

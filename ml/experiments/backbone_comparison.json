@@ -1,0 +1,62 @@
+{
+  "efficientnet_b0": {
+    "input_size": 224,
+    "params_millions": 4.0,
+    "feature_dim": 1280,
+    "cpu_ms_per_image": 32.2,
+    "extraction_minutes": 10.1,
+    "val": {
+      "accuracy": 0.7231,
+      "top3_accuracy": 0.8814
+    },
+    "val_with_flip_tta": {
+      "accuracy": 0.7332,
+      "top3_accuracy": 0.8901
+    }
+  },
+  "efficientnet_b3": {
+    "input_size": 300,
+    "params_millions": 10.8,
+    "feature_dim": 1536,
+    "cpu_ms_per_image": 54.7,
+    "extraction_minutes": 9.8,
+    "val": {
+      "accuracy": 0.7664,
+      "top3_accuracy": 0.9118
+    },
+    "val_with_flip_tta": {
+      "accuracy": 0.7701,
+      "top3_accuracy": 0.919
+    }
+  },
+  "convnext_tiny": {
+    "input_size": 224,
+    "params_millions": 27.8,
+    "feature_dim": 768,
+    "cpu_ms_per_image": 96.8,
+    "extraction_minutes": 17.4,
+    "val": {
+      "accuracy": 0.6688,
+      "top3_accuracy": 0.8626
+    },
+    "val_with_flip_tta": {
+      "accuracy": 0.6797,
+      "top3_accuracy": 0.8604
+    }
+  },
+  "efficientnetv2_s": {
+    "input_size": 300,
+    "params_millions": 20.3,
+    "feature_dim": 1280,
+    "cpu_ms_per_image": 61.5,
+    "extraction_minutes": 11.1,
+    "val": {
+      "accuracy": 0.7527,
+      "top3_accuracy": 0.8937
+    },
+    "val_with_flip_tta": {
+      "accuracy": 0.757,
+      "top3_accuracy": 0.8959
+    }
+  }
+}

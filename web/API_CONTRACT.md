@@ -59,7 +59,8 @@ family and native names (case-insensitive).
 order, native_names[{name, script_name, language, region}],
 origin, native_range, introduced_range, migration, distribution,
 habitat, diet, physical_characteristics,
-conservation_status{code, assessed}, description, facts[],
+conservation_status{code, assessed, source}, lifespan{typical_years, max_recorded_years, text, source},
+description, facts[],
 image_credit, sources[{name, url}], range_geojson
 ```
 

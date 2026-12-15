@@ -2,6 +2,7 @@ import { ArrowLeft, Globe2, Leaf, MapPinned, Plane, Ruler, Utensils } from "luci
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getBird } from "../api/birds";
+import { AtAGlance } from "../components/bird/AtAGlance";
 import { BirdImage } from "../components/bird/BirdImage";
 import { ConservationBadge } from "../components/bird/ConservationBadge";
 import { FavouriteButton } from "../components/bird/FavouriteButton";
@@ -71,7 +72,7 @@ export function BirdPage() {
 
         <div className="pb-2">
           <p className="text-sm font-medium text-moss">
-            {bird.order} / {bird.family}
+            {[bird.order, bird.family].filter(Boolean).join(" / ")}
           </p>
           <h1 className="mt-2 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.03em] text-forest sm:text-6xl">{bird.common_name}</h1>
           <p className="mt-2 font-serif text-3xl italic text-forest-deep/80">{bird.scientific_name}</p>
@@ -102,9 +103,14 @@ export function BirdPage() {
         <p className="mt-12 max-w-3xl font-serif text-2xl leading-relaxed text-forest-deep/90">{bird.description}</p>
       )}
 
+      <section aria-labelledby="glance" className="mt-10 rounded-[28px] bg-sand/50 p-4 sm:p-5">
+        <h2 id="glance" className="sr-only">At a glance</h2>
+        <AtAGlance bird={bird} showRange={false} />
+      </section>
+
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1fr]">
         {/* Natural history */}
-        <section aria-labelledby="nh" className="space-y-7">
+        <section aria-labelledby="nh" className="space-y-7" hidden={!(bird.habitat || bird.diet || bird.physical_characteristics || bird.migration)}>
           <h2 id="nh" className="font-display text-2xl font-semibold tracking-tight text-forest">Natural history</h2>
           {bird.habitat && <Fact icon={<Leaf className="size-5" />} title="Habitat">{bird.habitat}</Fact>}
           {bird.diet && <Fact icon={<Utensils className="size-5" />} title="Diet">{bird.diet}</Fact>}
@@ -119,9 +125,9 @@ export function BirdPage() {
           {ranges.map((r) => (
             <Fact key={r.title} icon={<MapPinned className="size-5" />} title={r.title}>{r.text}</Fact>
           ))}
-          {!bird.range_geojson && (
+          {ranges.length === 0 && !bird.origin && (
             <p className="rounded-2xl bg-sky/40 px-4 py-3 text-sm text-forest-deep/75">
-              A range map will appear here once verified distribution data for this species is in the database.
+              No verified range information for this species yet.
             </p>
           )}
         </section>

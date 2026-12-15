@@ -28,7 +28,7 @@ export function ExplorePage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8">
       <PageHeader title="Explore birds">
-        Search by common name, scientific name, family or local name.
+        Search by common name, scientific name or family.
       </PageHeader>
 
       {config.demoMode && (
@@ -45,7 +45,7 @@ export function ExplorePage() {
           type="search"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Try “myna”, “Passeridae” or “Mor”"
+          placeholder="Try “warbler”, “Corvidae” or “Larus”"
           className="w-full rounded-full border border-sand-deep bg-white py-3.5 pl-13 pr-5 text-base text-forest-deep placeholder:text-forest-deep/45 focus:border-sky-deep focus:outline-none focus:ring-4 focus:ring-sky"
         />
       </form>

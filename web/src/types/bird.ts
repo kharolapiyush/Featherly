@@ -26,6 +26,19 @@ export interface ConservationStatus {
   assessed?: string | null;
 }
 
+/** Lifespan in years. Either value may be missing; never estimated. */
+export interface Lifespan {
+  /** Typical life expectancy, when a source gives one. */
+  typical_years?: number | null;
+  /** Oldest individual on record (e.g. from ring recoveries). */
+  max_recorded_years?: number | null;
+  /** Where that record comes from: "wild", "captivity" or "unknown". */
+  max_recorded_in?: string | null;
+  /** A sentence about lifespan quoted from the source article. */
+  text?: string | null;
+  source?: string | null;
+}
+
 /** Light-weight record used in lists, the gallery and favourites. */
 export interface BirdSummary {
   id: number;
@@ -49,6 +62,7 @@ export interface BirdDetail extends BirdSummary {
   diet: string | null;
   physical_characteristics: string | null;
   conservation_status: ConservationStatus | null;
+  lifespan?: Lifespan | null;
   description: string | null;
   facts: string[];
   image_credit?: string | null;

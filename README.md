@@ -66,9 +66,45 @@ All results below are real outputs of the trained model on photos from the held-
 - **Drag-and-drop identification**: drop, browse or paste a photo, preview it, then click *Identify bird*
 - **Confidence and top-3 predictions**; low-confidence results are shown as "not sure" instead of a confident wrong answer
 - **200 bird species** recognised by an EfficientNetB0 transfer-learning model
+- **Species facts** for every bird: scientific name, family and order, IUCN conservation status, lifespan where recorded, where it lives, diet and appearance, with links to the sources
 - **REST API** (FastAPI) shared by the website and, later, the mobile app
 - **Explore, Recent identifications and Favourites** pages (history and favourites are stored in the browser for now)
 - **Responsive design** for desktop, tablet and mobile
+
+## Species information
+
+Each identified bird comes with a short profile. The facts are collected by
+[`species/build_species_info.py`](species/build_species_info.py) from public sources, not written by hand,
+and every profile links to them:
+
+| Fact | Source | Species covered |
+|---|---|---|
+| Scientific name, family, order | Wikidata | 200 / 200 |
+| Conservation status (IUCN Red List category) | Wikidata, else the Wikipedia infobox | 196 / 200 |
+| Description, where it lives, diet, appearance | Excerpts from the English Wikipedia article (CC BY-SA 4.0) | 200 / 152 / 127 / 192 |
+| Maximum recorded lifespan (wild or captive) | [AnAge](https://genomics.senescence.info/species/), Human Ageing Genomic Resources[^anage] | 154 / 200 |
+| Lifespan sentence | Quoted from the Wikipedia article | 38 / 200 |
+| Photo with author and licence | Wikimedia Commons | 200 / 200 |
+
+A "How rare is it?" meter turns the IUCN category into plain words, from *Not rare* (Least Concern: "widespread
+and abundant") to *Extremely rare* (Critically Endangered). 174 of the 200 species are Least Concern.
+
+Missing facts are left empty, never estimated. The conservation status describes **extinction risk**,
+not how often you will see the bird: a Least Concern species can still be hard to find where you live.
+The 4 species without a status are three genus-level classes (IUCN assesses species) and Spotted Catbird.
+
+The output is `species/birds.json`, used by both the backend and the browser demo.
+
+[^anage]: Tacutu R. et al. (2013) Human Ageing Genomic Resources: integrated databases and tools for the
+    biology and genetics of ageing. *Nucleic Acids Research* 41(D1): D1027–D1033. AnAge is free to use with
+    this citation; only the lifespan values are stored here. To rebuild, download the AnAge dataset and put
+    `anage_data.txt` in `species/.cache/`.
+`species/match_report.tsv` lists which article each class was matched to, for review.
+To rebuild it (about 5 minutes, any Python 3.10+):
+
+```bash
+py species/build_species_info.py
+```
 
 ## Model results
 
@@ -125,6 +161,7 @@ Featherly/
 ├── model/                   ONNX model + class names used by the demo
 ├── samples/                 optional example photos for the demo
 ├── screenshots/             images used in this README
+├── species/                 species facts (birds.json) and the script that builds it
 ├── run.bat                  double-click launcher (Windows)
 ├── ml/
 │   ├── data/                dataset inspection script and report
@@ -227,7 +264,9 @@ They appear as clickable examples under the upload area. Only add photos you hav
 |---|---|---|
 | GET | `/health` | Model status, version, number of classes, threshold |
 | POST | `/predict` | Upload an image (`file` field); returns status and top-3 predictions |
-| GET | `/birds`, `/birds/search`, `/birds/{id}` | Bird information (returns 501 until Phase 7) |
+| GET | `/birds?limit=&offset=` | All 200 species, alphabetical |
+| GET | `/birds/search?q=` | Search by common name, scientific name, family or order |
+| GET | `/birds/{id}` | Full species profile |
 
 Example `/predict` response:
 
@@ -235,10 +274,19 @@ Example `/predict` response:
 {
   "status": "identified",
   "predictions": [
-    { "class_name": "Cardinal", "common_name": "Cardinal", "confidence": 0.9824, "bird_id": null, "scientific_name": null },
-    { "class_name": "Worm_eating_Warbler", "common_name": "Worm eating Warbler", "confidence": 0.0023, "bird_id": null, "scientific_name": null }
+    { "bird_id": 42, "class_name": "Cardinal", "common_name": "Cardinal",
+      "scientific_name": "Cardinalis cardinalis", "confidence": 0.9824 },
+    { "bird_id": 194, "class_name": "Worm_eating_Warbler", "common_name": "Worm-eating Warbler",
+      "scientific_name": "Helmitheros vermivorum", "confidence": 0.0023 }
   ],
-  "bird": null,
+  "bird": {
+    "id": 42, "common_name": "Cardinal", "scientific_name": "Cardinalis cardinalis",
+    "family": "Cardinalidae", "order": "Passeriformes",
+    "conservation_status": { "code": "LC", "assessed": null, "source": "Wikidata" },
+    "lifespan": { "text": "The oldest wild cardinal banded by researchers lived at least 15 years and 9 months, ...", "source": "Wikipedia" },
+    "distribution": "Northern cardinals are numerous across the eastern United States ...",
+    "sources": [ { "name": "Wikipedia: Northern cardinal (CC BY-SA 4.0)", "url": "https://en.wikipedia.org/wiki/Northern_cardinal" } ]
+  },
   "model_version": "efficientnetb0-20261214"
 }
 ```
@@ -251,8 +299,9 @@ The full contract is in [`web/API_CONTRACT.md`](web/API_CONTRACT.md).
 - [x] Transfer-learning model, evaluation and confidence threshold
 - [x] FastAPI prediction backend
 - [x] React website with drag-and-drop identification
-- [ ] PostgreSQL bird database: scientific names, native names, taxonomy, range, conservation status
-- [ ] Bird profile pages backed by the database
+- [x] Species facts for all 200 birds (taxonomy, conservation status, lifespan, range, diet), with sources
+- [x] Bird profile and Explore pages backed by the API
+- [ ] Move species data into PostgreSQL; add local-language names and range maps
 - [ ] Flutter Android app using the same API
 - [ ] Camera capture, user accounts, server-side history
 - [x] In-browser demo on GitHub Pages (ONNX Runtime Web)

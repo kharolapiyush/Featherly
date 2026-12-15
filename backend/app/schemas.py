@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 
 
 class PredictionOut(BaseModel):
-    bird_id: int | None = Field(None, description="Database id; null until the bird database exists (Phase 7)")
+    bird_id: int | None = Field(None, description="Species id for GET /birds/{id}")
     class_name: str
     common_name: str
     scientific_name: str | None = None
@@ -16,7 +16,7 @@ class PredictionOut(BaseModel):
 class PredictResponse(BaseModel):
     status: Literal["identified", "uncertain", "unrecognized"]
     predictions: list[PredictionOut]
-    bird: dict | None = Field(None, description="Full BirdDetail from PostgreSQL (Phase 7)")
+    bird: dict | None = Field(None, description="Full BirdDetail of the top prediction when identified")
     model_version: str
 
 
