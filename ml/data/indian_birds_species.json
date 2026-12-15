@@ -1,0 +1,1602 @@
+[
+ {
+  "rank_in_india": 1,
+  "class_name": "Indian_Pond_Heron",
+  "scientific_name": "Ardeola grayii",
+  "common_name": "Indian Pond-Heron",
+  "inaturalist_taxon_id": 4993,
+  "observations_in_india": 12691,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 2,
+  "class_name": "Red_vented_Bulbul",
+  "scientific_name": "Pycnonotus cafer",
+  "common_name": "Red-vented Bulbul",
+  "inaturalist_taxon_id": 14593,
+  "observations_in_india": 12587,
+  "photos": 200,
+  "observers": 137,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 3,
+  "class_name": "Common_Myna",
+  "scientific_name": "Acridotheres tristis",
+  "common_name": "Common Myna",
+  "inaturalist_taxon_id": 204454,
+  "observations_in_india": 12024,
+  "photos": 200,
+  "observers": 152,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 4,
+  "class_name": "White_breasted_Kingfisher",
+  "scientific_name": "Halcyon smyrnensis",
+  "common_name": "White-throated Kingfisher",
+  "inaturalist_taxon_id": 204519,
+  "observations_in_india": 12024,
+  "photos": 200,
+  "observers": 148,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": true
+ },
+ {
+  "rank_in_india": 5,
+  "class_name": "Indian_Peafowl",
+  "scientific_name": "Pavo cristatus",
+  "common_name": "Indian Peafowl",
+  "inaturalist_taxon_id": 1204,
+  "observations_in_india": 11329,
+  "photos": 200,
+  "observers": 148,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 6,
+  "class_name": "Rock_Pigeon",
+  "scientific_name": "Columba livia",
+  "common_name": "Rock Pigeon",
+  "inaturalist_taxon_id": 3017,
+  "observations_in_india": 10626,
+  "photos": 200,
+  "observers": 157,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 7,
+  "class_name": "Black_Kite",
+  "scientific_name": "Milvus migrans",
+  "common_name": "Black Kite",
+  "inaturalist_taxon_id": 5268,
+  "observations_in_india": 10074,
+  "photos": 200,
+  "observers": 140,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 8,
+  "class_name": "Red_wattled_Lapwing",
+  "scientific_name": "Vanellus indicus",
+  "common_name": "Red-wattled Lapwing",
+  "inaturalist_taxon_id": 4871,
+  "observations_in_india": 10052,
+  "photos": 200,
+  "observers": 145,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 9,
+  "class_name": "Black_Drongo",
+  "scientific_name": "Dicrurus macrocercus",
+  "common_name": "Black Drongo",
+  "inaturalist_taxon_id": 8277,
+  "observations_in_india": 9687,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 10,
+  "class_name": "Asian_Green_Bee_eater",
+  "scientific_name": "Merops orientalis",
+  "common_name": "Asian Green Bee-eater",
+  "inaturalist_taxon_id": 2229,
+  "observations_in_india": 9570,
+  "photos": 200,
+  "observers": 142,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 11,
+  "class_name": "Eastern_Cattle_Egret",
+  "scientific_name": "Ardea coromanda",
+  "common_name": "Eastern Cattle-Egret",
+  "inaturalist_taxon_id": 1585373,
+  "observations_in_india": 9525,
+  "photos": 200,
+  "observers": 155,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 12,
+  "class_name": "House_Crow",
+  "scientific_name": "Corvus splendens",
+  "common_name": "House Crow",
+  "inaturalist_taxon_id": 8031,
+  "observations_in_india": 9303,
+  "photos": 200,
+  "observers": 155,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 13,
+  "class_name": "Rose_ringed_Parakeet",
+  "scientific_name": "Psittacula krameri",
+  "common_name": "Rose-ringed Parakeet",
+  "inaturalist_taxon_id": 18911,
+  "observations_in_india": 9233,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 14,
+  "class_name": "Oriental_Magpie_Robin",
+  "scientific_name": "Copsychus saularis",
+  "common_name": "Oriental Magpie-Robin",
+  "inaturalist_taxon_id": 204491,
+  "observations_in_india": 9099,
+  "photos": 200,
+  "observers": 157,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 15,
+  "class_name": "Little_Cormorant",
+  "scientific_name": "Microcarbo niger",
+  "common_name": "Little Cormorant",
+  "inaturalist_taxon_id": 497004,
+  "observations_in_india": 8657,
+  "photos": 200,
+  "observers": 139,
+  "splits": {
+   "train": 141,
+   "val": 29,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 16,
+  "class_name": "Spotted_Dove",
+  "scientific_name": "Spilopelia chinensis",
+  "common_name": "Spotted Dove",
+  "inaturalist_taxon_id": 1455918,
+  "observations_in_india": 7746,
+  "photos": 200,
+  "observers": 138,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 17,
+  "class_name": "Purple_Sunbird",
+  "scientific_name": "Cinnyris asiaticus",
+  "common_name": "Purple Sunbird",
+  "inaturalist_taxon_id": 145193,
+  "observations_in_india": 7446,
+  "photos": 200,
+  "observers": 147,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 18,
+  "class_name": "Red_whiskered_Bulbul",
+  "scientific_name": "Pycnonotus jocosus",
+  "common_name": "Red-whiskered Bulbul",
+  "inaturalist_taxon_id": 14591,
+  "observations_in_india": 7429,
+  "photos": 200,
+  "observers": 141,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 19,
+  "class_name": "Little_Egret",
+  "scientific_name": "Egretta garzetta",
+  "common_name": "Little Egret",
+  "inaturalist_taxon_id": 4943,
+  "observations_in_india": 6750,
+  "photos": 200,
+  "observers": 138,
+  "splits": {
+   "train": 140,
+   "val": 29,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 20,
+  "class_name": "House_Sparrow",
+  "scientific_name": "Passer domesticus",
+  "common_name": "House Sparrow",
+  "inaturalist_taxon_id": 13858,
+  "observations_in_india": 6640,
+  "photos": 200,
+  "observers": 158,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": true
+ },
+ {
+  "rank_in_india": 21,
+  "class_name": "Brahminy_Kite",
+  "scientific_name": "Haliastur indus",
+  "common_name": "Brahminy Kite",
+  "inaturalist_taxon_id": 5406,
+  "observations_in_india": 6564,
+  "photos": 200,
+  "observers": 131,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 22,
+  "class_name": "Jungle_Babbler",
+  "scientific_name": "Argya striata",
+  "common_name": "Jungle Babbler",
+  "inaturalist_taxon_id": 1289423,
+  "observations_in_india": 6467,
+  "photos": 200,
+  "observers": 158,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 23,
+  "class_name": "Shikra",
+  "scientific_name": "Tachyspiza badia",
+  "common_name": "Shikra",
+  "inaturalist_taxon_id": 1583224,
+  "observations_in_india": 6274,
+  "photos": 200,
+  "observers": 147,
+  "splits": {
+   "train": 141,
+   "val": 29,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 24,
+  "class_name": "Painted_Stork",
+  "scientific_name": "Mycteria leucocephala",
+  "common_name": "Painted Stork",
+  "inaturalist_taxon_id": 4743,
+  "observations_in_india": 6187,
+  "photos": 200,
+  "observers": 136,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 25,
+  "class_name": "Black_winged_Stilt",
+  "scientific_name": "Himantopus himantopus",
+  "common_name": "Black-winged Stilt",
+  "inaturalist_taxon_id": 4835,
+  "observations_in_india": 6031,
+  "photos": 200,
+  "observers": 126,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 26,
+  "class_name": "Indian_Spot_billed_Duck",
+  "scientific_name": "Anas poecilorhyncha",
+  "common_name": "Indian Spot-billed Duck",
+  "inaturalist_taxon_id": 6925,
+  "observations_in_india": 6019,
+  "photos": 200,
+  "observers": 129,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 27,
+  "class_name": "Grey_Heron",
+  "scientific_name": "Ardea cinerea",
+  "common_name": "Grey Heron",
+  "inaturalist_taxon_id": 4954,
+  "observations_in_india": 5991,
+  "photos": 200,
+  "observers": 133,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 28,
+  "class_name": "Indian_Robin",
+  "scientific_name": "Copsychus fulicatus",
+  "common_name": "Indian Robin",
+  "inaturalist_taxon_id": 145031,
+  "observations_in_india": 5735,
+  "photos": 200,
+  "observers": 142,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 29,
+  "class_name": "Asian_Koel",
+  "scientific_name": "Eudynamys scolopaceus",
+  "common_name": "Asian Koel",
+  "inaturalist_taxon_id": 204510,
+  "observations_in_india": 5624,
+  "photos": 200,
+  "observers": 161,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 30,
+  "class_name": "Purple_rumped_Sunbird",
+  "scientific_name": "Leptocoma zeylonica",
+  "common_name": "Purple-rumped Sunbird",
+  "inaturalist_taxon_id": 145146,
+  "observations_in_india": 5557,
+  "photos": 200,
+  "observers": 141,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 31,
+  "class_name": "Asian_Openbill",
+  "scientific_name": "Anastomus oscitans",
+  "common_name": "Asian Openbill",
+  "inaturalist_taxon_id": 4775,
+  "observations_in_india": 5451,
+  "photos": 200,
+  "observers": 136,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 32,
+  "class_name": "Scaly_breasted_Munia",
+  "scientific_name": "Lonchura punctulata",
+  "common_name": "Scaly-breasted Munia",
+  "inaturalist_taxon_id": 13893,
+  "observations_in_india": 5441,
+  "photos": 200,
+  "observers": 145,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 33,
+  "class_name": "Baya_Weaver",
+  "scientific_name": "Ploceus philippinus",
+  "common_name": "Baya Weaver",
+  "inaturalist_taxon_id": 13794,
+  "observations_in_india": 5307,
+  "photos": 200,
+  "observers": 133,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 34,
+  "class_name": "Ashy_Prinia",
+  "scientific_name": "Prinia socialis",
+  "common_name": "Ashy Prinia",
+  "inaturalist_taxon_id": 7711,
+  "observations_in_india": 5270,
+  "photos": 200,
+  "observers": 123,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 35,
+  "class_name": "Laughing_Dove",
+  "scientific_name": "Spilopelia senegalensis",
+  "common_name": "Laughing Dove",
+  "inaturalist_taxon_id": 1455922,
+  "observations_in_india": 5251,
+  "photos": 200,
+  "observers": 142,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 36,
+  "class_name": "Gray_headed_Swamphen",
+  "scientific_name": "Porphyrio poliocephalus",
+  "common_name": "Gray-headed Swamphen",
+  "inaturalist_taxon_id": 474332,
+  "observations_in_india": 5149,
+  "photos": 200,
+  "observers": 139,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 37,
+  "class_name": "Rufous_Treepie",
+  "scientific_name": "Dendrocitta vagabunda",
+  "common_name": "Rufous Treepie",
+  "inaturalist_taxon_id": 8305,
+  "observations_in_india": 5141,
+  "photos": 200,
+  "observers": 157,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 38,
+  "class_name": "Spotted_Owlet",
+  "scientific_name": "Athene brama",
+  "common_name": "Spotted Owlet",
+  "inaturalist_taxon_id": 20012,
+  "observations_in_india": 5127,
+  "photos": 200,
+  "observers": 147,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 39,
+  "class_name": "Pied_Bushchat",
+  "scientific_name": "Saxicola caprata",
+  "common_name": "Pied Bushchat",
+  "inaturalist_taxon_id": 12910,
+  "observations_in_india": 4909,
+  "photos": 200,
+  "observers": 118,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 40,
+  "class_name": "White_browed_Wagtail",
+  "scientific_name": "Motacilla maderaspatensis",
+  "common_name": "White-browed Wagtail",
+  "inaturalist_taxon_id": 558550,
+  "observations_in_india": 4808,
+  "photos": 200,
+  "observers": 153,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 41,
+  "class_name": "Greater_Coucal",
+  "scientific_name": "Centropus sinensis",
+  "common_name": "Greater Coucal",
+  "inaturalist_taxon_id": 1677,
+  "observations_in_india": 4779,
+  "photos": 200,
+  "observers": 167,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 42,
+  "class_name": "Common_Kingfisher",
+  "scientific_name": "Alcedo atthis",
+  "common_name": "Common Kingfisher",
+  "inaturalist_taxon_id": 2599,
+  "observations_in_india": 4768,
+  "photos": 200,
+  "observers": 141,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 43,
+  "class_name": "Black_headed_Ibis",
+  "scientific_name": "Threskiornis melanocephalus",
+  "common_name": "Black-headed Ibis",
+  "inaturalist_taxon_id": 3738,
+  "observations_in_india": 4507,
+  "photos": 200,
+  "observers": 135,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 44,
+  "class_name": "Wood_Sandpiper",
+  "scientific_name": "Tringa glareola",
+  "common_name": "Wood Sandpiper",
+  "inaturalist_taxon_id": 3888,
+  "observations_in_india": 4465,
+  "photos": 200,
+  "observers": 116,
+  "splits": {
+   "train": 140,
+   "val": 29,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 45,
+  "class_name": "Purple_Heron",
+  "scientific_name": "Ardea purpurea",
+  "common_name": "Purple Heron",
+  "inaturalist_taxon_id": 4951,
+  "observations_in_india": 4404,
+  "photos": 200,
+  "observers": 126,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 46,
+  "class_name": "White_breasted_Waterhen",
+  "scientific_name": "Amaurornis phoenicurus",
+  "common_name": "White-breasted Waterhen",
+  "inaturalist_taxon_id": 199,
+  "observations_in_india": 4385,
+  "photos": 200,
+  "observers": 147,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 47,
+  "class_name": "Lesser_Whistling_Duck",
+  "scientific_name": "Dendrocygna javanica",
+  "common_name": "Lesser Whistling-Duck",
+  "inaturalist_taxon_id": 6891,
+  "observations_in_india": 4384,
+  "photos": 200,
+  "observers": 123,
+  "splits": {
+   "train": 140,
+   "val": 29,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 48,
+  "class_name": "Coppersmith_Barbet",
+  "scientific_name": "Psilopogon haemacephalus",
+  "common_name": "Coppersmith Barbet",
+  "inaturalist_taxon_id": 367521,
+  "observations_in_india": 4328,
+  "photos": 200,
+  "observers": 145,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 49,
+  "class_name": "Long_tailed_Shrike",
+  "scientific_name": "Lanius schach",
+  "common_name": "Long-tailed Shrike",
+  "inaturalist_taxon_id": 12035,
+  "observations_in_india": 4262,
+  "photos": 200,
+  "observers": 126,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 50,
+  "class_name": "Indian_Roller",
+  "scientific_name": "Coracias benghalensis",
+  "common_name": "Indian Roller",
+  "inaturalist_taxon_id": 979665,
+  "observations_in_india": 4234,
+  "photos": 200,
+  "observers": 146,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 51,
+  "class_name": "Black_rumped_Flameback",
+  "scientific_name": "Dinopium benghalense",
+  "common_name": "Black-rumped Flameback",
+  "inaturalist_taxon_id": 979697,
+  "observations_in_india": 4202,
+  "photos": 200,
+  "observers": 155,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 52,
+  "class_name": "Large_billed_Crow",
+  "scientific_name": "Corvus macrorhynchos",
+  "common_name": "Large-billed Crow",
+  "inaturalist_taxon_id": 8026,
+  "observations_in_india": 4129,
+  "photos": 200,
+  "observers": 153,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 53,
+  "class_name": "Paddyfield_Pipit",
+  "scientific_name": "Anthus rufulus",
+  "common_name": "Paddyfield Pipit",
+  "inaturalist_taxon_id": 13709,
+  "observations_in_india": 4053,
+  "photos": 200,
+  "observers": 120,
+  "splits": {
+   "train": 140,
+   "val": 29,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 54,
+  "class_name": "Oriental_Darter",
+  "scientific_name": "Anhinga melanogaster",
+  "common_name": "Oriental Darter",
+  "inaturalist_taxon_id": 5062,
+  "observations_in_india": 4024,
+  "photos": 200,
+  "observers": 137,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 55,
+  "class_name": "Blue_tailed_Bee_eater",
+  "scientific_name": "Merops philippinus",
+  "common_name": "Blue-tailed Bee-eater",
+  "inaturalist_taxon_id": 2212,
+  "observations_in_india": 4017,
+  "photos": 200,
+  "observers": 140,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 56,
+  "class_name": "Common_Tailorbird",
+  "scientific_name": "Orthotomus sutorius",
+  "common_name": "Common Tailorbird",
+  "inaturalist_taxon_id": 15347,
+  "observations_in_india": 3943,
+  "photos": 200,
+  "observers": 150,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 57,
+  "class_name": "Great_Egret",
+  "scientific_name": "Ardea alba",
+  "common_name": "Great Egret",
+  "inaturalist_taxon_id": 144455,
+  "observations_in_india": 3922,
+  "photos": 200,
+  "observers": 138,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 58,
+  "class_name": "Indian_Silverbill",
+  "scientific_name": "Euodice malabarica",
+  "common_name": "Indian Silverbill",
+  "inaturalist_taxon_id": 145350,
+  "observations_in_india": 3824,
+  "photos": 200,
+  "observers": 132,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 59,
+  "class_name": "Indian_Paradise_Flycatcher",
+  "scientific_name": "Terpsiphone paradisi",
+  "common_name": "Indian Paradise-Flycatcher",
+  "inaturalist_taxon_id": 549464,
+  "observations_in_india": 3754,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 60,
+  "class_name": "Plain_Prinia",
+  "scientific_name": "Prinia inornata",
+  "common_name": "Plain Prinia",
+  "inaturalist_taxon_id": 7710,
+  "observations_in_india": 3587,
+  "photos": 200,
+  "observers": 115,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 61,
+  "class_name": "Indian_Grey_Hornbill",
+  "scientific_name": "Ocyceros birostris",
+  "common_name": "Indian Grey Hornbill",
+  "inaturalist_taxon_id": 5540,
+  "observations_in_india": 3551,
+  "photos": 200,
+  "observers": 151,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 62,
+  "class_name": "Little_Grebe",
+  "scientific_name": "Tachybaptus ruficollis",
+  "common_name": "Little Grebe",
+  "inaturalist_taxon_id": 4237,
+  "observations_in_india": 3536,
+  "photos": 200,
+  "observers": 135,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 63,
+  "class_name": "Oriental_Honey_buzzard",
+  "scientific_name": "Pernis ptilorhynchus",
+  "common_name": "Oriental Honey-buzzard",
+  "inaturalist_taxon_id": 144458,
+  "observations_in_india": 3514,
+  "photos": 200,
+  "observers": 128,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 64,
+  "class_name": "Eurasian_Moorhen",
+  "scientific_name": "Gallinula chloropus",
+  "common_name": "Eurasian Moorhen",
+  "inaturalist_taxon_id": 201282,
+  "observations_in_india": 3421,
+  "photos": 200,
+  "observers": 137,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 65,
+  "class_name": "Glossy_Ibis",
+  "scientific_name": "Plegadis falcinellus",
+  "common_name": "Glossy Ibis",
+  "inaturalist_taxon_id": 3756,
+  "observations_in_india": 3419,
+  "photos": 200,
+  "observers": 131,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 66,
+  "class_name": "Common_Hoopoe",
+  "scientific_name": "Upupa epops",
+  "common_name": "Common Hoopoe",
+  "inaturalist_taxon_id": 20969,
+  "observations_in_india": 3376,
+  "photos": 200,
+  "observers": 153,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 67,
+  "class_name": "Brahminy_Starling",
+  "scientific_name": "Sturnia pagodarum",
+  "common_name": "Brahminy Starling",
+  "inaturalist_taxon_id": 512092,
+  "observations_in_india": 3357,
+  "photos": 200,
+  "observers": 139,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 68,
+  "class_name": "Crested_Serpent_Eagle",
+  "scientific_name": "Spilornis cheela",
+  "common_name": "Crested Serpent-Eagle",
+  "inaturalist_taxon_id": 5158,
+  "observations_in_india": 3326,
+  "photos": 200,
+  "observers": 135,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 69,
+  "class_name": "Indian_White_eye",
+  "scientific_name": "Zosterops palpebrosus",
+  "common_name": "Indian White-eye",
+  "inaturalist_taxon_id": 980260,
+  "observations_in_india": 3297,
+  "photos": 200,
+  "observers": 134,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 70,
+  "class_name": "Bronze_winged_Jacana",
+  "scientific_name": "Metopidius indicus",
+  "common_name": "Bronze-winged Jacana",
+  "inaturalist_taxon_id": 4576,
+  "observations_in_india": 3290,
+  "photos": 200,
+  "observers": 135,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 71,
+  "class_name": "Eurasian_Coot",
+  "scientific_name": "Fulica atra",
+  "common_name": "Eurasian Coot",
+  "inaturalist_taxon_id": 482,
+  "observations_in_india": 3257,
+  "photos": 200,
+  "observers": 138,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 72,
+  "class_name": "Indian_Golden_Oriole",
+  "scientific_name": "Oriolus kundoo",
+  "common_name": "Indian Golden Oriole",
+  "inaturalist_taxon_id": 144733,
+  "observations_in_india": 3188,
+  "photos": 200,
+  "observers": 137,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 73,
+  "class_name": "Siberian_Stonechat",
+  "scientific_name": "Saxicola maurus",
+  "common_name": "Siberian Stonechat",
+  "inaturalist_taxon_id": 201193,
+  "observations_in_india": 3139,
+  "photos": 200,
+  "observers": 117,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 74,
+  "class_name": "Yellow_billed_Babbler",
+  "scientific_name": "Argya affinis",
+  "common_name": "Yellow-billed Babbler",
+  "inaturalist_taxon_id": 1289422,
+  "observations_in_india": 3072,
+  "photos": 200,
+  "observers": 148,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 75,
+  "class_name": "Indian_Pied_Starling",
+  "scientific_name": "Gracupica contra",
+  "common_name": "Indian Pied Starling",
+  "inaturalist_taxon_id": 145099,
+  "observations_in_india": 2994,
+  "photos": 200,
+  "observers": 143,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 76,
+  "class_name": "Common_Sandpiper",
+  "scientific_name": "Actitis hypoleucos",
+  "common_name": "Common Sandpiper",
+  "inaturalist_taxon_id": 3978,
+  "observations_in_india": 2954,
+  "photos": 200,
+  "observers": 126,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 77,
+  "class_name": "Red_naped_Ibis",
+  "scientific_name": "Pseudibis papillosa",
+  "common_name": "Red-naped Ibis",
+  "inaturalist_taxon_id": 3763,
+  "observations_in_india": 2865,
+  "photos": 200,
+  "observers": 150,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 78,
+  "class_name": "Medium_Egret",
+  "scientific_name": "Ardea intermedia",
+  "common_name": "Medium Egret",
+  "inaturalist_taxon_id": 558445,
+  "observations_in_india": 2848,
+  "photos": 200,
+  "observers": 130,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 79,
+  "class_name": "Pied_Kingfisher",
+  "scientific_name": "Ceryle rudis",
+  "common_name": "Pied Kingfisher",
+  "inaturalist_taxon_id": 2662,
+  "observations_in_india": 2820,
+  "photos": 200,
+  "observers": 139,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": true
+ },
+ {
+  "rank_in_india": 80,
+  "class_name": "Tickell_s_Blue_Flycatcher",
+  "scientific_name": "Cyornis tickelliae",
+  "common_name": "Tickell's Blue Flycatcher",
+  "inaturalist_taxon_id": 979677,
+  "observations_in_india": 2819,
+  "photos": 200,
+  "observers": 138,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 81,
+  "class_name": "Black_crowned_Night_Heron",
+  "scientific_name": "Nycticorax nycticorax",
+  "common_name": "Black-crowned Night Heron",
+  "inaturalist_taxon_id": 4981,
+  "observations_in_india": 2799,
+  "photos": 200,
+  "observers": 135,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 82,
+  "class_name": "Black_winged_Kite",
+  "scientific_name": "Elanus caeruleus",
+  "common_name": "Black-winged Kite",
+  "inaturalist_taxon_id": 5275,
+  "observations_in_india": 2767,
+  "photos": 200,
+  "observers": 141,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 83,
+  "class_name": "White_cheeked_Barbet",
+  "scientific_name": "Psilopogon viridis",
+  "common_name": "White-cheeked Barbet",
+  "inaturalist_taxon_id": 367536,
+  "observations_in_india": 2765,
+  "photos": 200,
+  "observers": 142,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 84,
+  "class_name": "Eurasian_Collared_Dove",
+  "scientific_name": "Streptopelia decaocto",
+  "common_name": "Eurasian Collared-Dove",
+  "inaturalist_taxon_id": 2969,
+  "observations_in_india": 2741,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 29,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 85,
+  "class_name": "Indian_Cormorant",
+  "scientific_name": "Phalacrocorax fuscicollis",
+  "common_name": "Indian Cormorant",
+  "inaturalist_taxon_id": 4264,
+  "observations_in_india": 2686,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 86,
+  "class_name": "Jungle_Myna",
+  "scientific_name": "Acridotheres fuscus",
+  "common_name": "Jungle Myna",
+  "inaturalist_taxon_id": 14869,
+  "observations_in_india": 2658,
+  "photos": 200,
+  "observers": 137,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 87,
+  "class_name": "Great_Cormorant",
+  "scientific_name": "Phalacrocorax carbo",
+  "common_name": "Great Cormorant",
+  "inaturalist_taxon_id": 4270,
+  "observations_in_india": 2628,
+  "photos": 200,
+  "observers": 134,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 88,
+  "class_name": "Eastern_Red_rumped_Swallow",
+  "scientific_name": "Cecropis daurica",
+  "common_name": "Eastern Red-rumped Swallow",
+  "inaturalist_taxon_id": 144792,
+  "observations_in_india": 2601,
+  "photos": 200,
+  "observers": 128,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 89,
+  "class_name": "Common_Iora",
+  "scientific_name": "Aegithina tiphia",
+  "common_name": "Common Iora",
+  "inaturalist_taxon_id": 7938,
+  "observations_in_india": 2548,
+  "photos": 200,
+  "observers": 141,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 90,
+  "class_name": "Plum_headed_Parakeet",
+  "scientific_name": "Psittacula cyanocephala",
+  "common_name": "Plum-headed Parakeet",
+  "inaturalist_taxon_id": 68499,
+  "observations_in_india": 2460,
+  "photos": 200,
+  "observers": 140,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 91,
+  "class_name": "Yellow_footed_Green_Pigeon",
+  "scientific_name": "Treron phoenicopterus",
+  "common_name": "Yellow-footed Green Pigeon",
+  "inaturalist_taxon_id": 3352,
+  "observations_in_india": 2394,
+  "photos": 200,
+  "observers": 144,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 92,
+  "class_name": "Asian_Tit",
+  "scientific_name": "Parus cinereus",
+  "common_name": "Asian Tit",
+  "inaturalist_taxon_id": 339691,
+  "observations_in_india": 2394,
+  "photos": 200,
+  "observers": 142,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 93,
+  "class_name": "Black_hooded_Oriole",
+  "scientific_name": "Oriolus xanthornus",
+  "common_name": "Black-hooded Oriole",
+  "inaturalist_taxon_id": 7875,
+  "observations_in_india": 2384,
+  "photos": 200,
+  "observers": 148,
+  "splits": {
+   "train": 139,
+   "val": 30,
+   "test": 31
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 94,
+  "class_name": "Spot_billed_Pelican",
+  "scientific_name": "Pelecanus philippensis",
+  "common_name": "Spot-billed Pelican",
+  "inaturalist_taxon_id": 4336,
+  "observations_in_india": 2362,
+  "photos": 200,
+  "observers": 134,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 95,
+  "class_name": "Brown_Shrike",
+  "scientific_name": "Lanius cristatus",
+  "common_name": "Brown Shrike",
+  "inaturalist_taxon_id": 12021,
+  "observations_in_india": 2331,
+  "photos": 200,
+  "observers": 136,
+  "splits": {
+   "train": 142,
+   "val": 29,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 96,
+  "class_name": "Barn_Swallow",
+  "scientific_name": "Hirundo rustica",
+  "common_name": "Barn Swallow",
+  "inaturalist_taxon_id": 11901,
+  "observations_in_india": 2314,
+  "photos": 200,
+  "observers": 134,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": true
+ },
+ {
+  "rank_in_india": 97,
+  "class_name": "Greater_Racket_tailed_Drongo",
+  "scientific_name": "Dicrurus paradiseus",
+  "common_name": "Greater Racket-tailed Drongo",
+  "inaturalist_taxon_id": 204502,
+  "observations_in_india": 2249,
+  "photos": 200,
+  "observers": 147,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 98,
+  "class_name": "Little_Ringed_Plover",
+  "scientific_name": "Thinornis dubius",
+  "common_name": "Little Ringed Plover",
+  "inaturalist_taxon_id": 1580336,
+  "observations_in_india": 2177,
+  "photos": 200,
+  "observers": 122,
+  "splits": {
+   "train": 140,
+   "val": 30,
+   "test": 30
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 99,
+  "class_name": "White_Wagtail",
+  "scientific_name": "Motacilla alba",
+  "common_name": "White Wagtail",
+  "inaturalist_taxon_id": 13695,
+  "observations_in_india": 2149,
+  "photos": 200,
+  "observers": 146,
+  "splits": {
+   "train": 140,
+   "val": 31,
+   "test": 29
+  },
+  "already_in_original_200": false
+ },
+ {
+  "rank_in_india": 100,
+  "class_name": "Small_Minivet",
+  "scientific_name": "Pericrocotus cinnamomeus",
+  "common_name": "Small Minivet",
+  "inaturalist_taxon_id": 7852,
+  "observations_in_india": 2145,
+  "photos": 200,
+  "observers": 129,
+  "splits": {
+   "train": 141,
+   "val": 30,
+   "test": 29
+  },
+  "already_in_original_200": false
+ }
+]

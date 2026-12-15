@@ -11,9 +11,9 @@ into extra graph INPUTS instead of baking them in. We replace those inputs
 with constants holding the layer's real values.
 
 Run from the project root (venv active):
-    python ml/export/export_onnx.py
+    python ml/export/export_onnx.py --model-dir ml/models/v2
 Then check it with:
-    python ml/export/export_onnx.py --verify
+    python ml/export/export_onnx.py --model-dir ml/models/v2 --verify
 """
 
 import argparse
@@ -36,15 +36,17 @@ def export(model_path: Path, out_path: Path):
     from onnx import numpy_helper
 
     model = tf.keras.models.load_model(model_path, compile=False)
+    h, w = model.input_shape[1:3]          # 224 for v1 (B0), 300 for v2 (B3)
 
-    @tf.function(input_signature=[tf.TensorSpec((None, 224, 224, 3), tf.float32, name="image")])
+    @tf.function(input_signature=[tf.TensorSpec((None, h, w, 3), tf.float32, name="image")])
     def serve(image):
         return {"probabilities": model(image, training=False)}
 
     proto, _ = tf2onnx.convert.from_function(serve, input_signature=serve.input_signature, opset=17)
 
-    # Real values of the Normalization layer inside EfficientNetB0.
-    norm = model.get_layer("efficientnetb0").get_layer("normalization")
+    # Real values of the Normalization layer inside the EfficientNet backbone.
+    backbone = next(l for l in model.layers if l.name.startswith("efficientnet"))
+    norm = backbone.get_layer("normalization")
     mean = np.asarray(norm.mean, dtype=np.float32).reshape(1, 1, 1, 3)
     variance = np.asarray(norm.variance, dtype=np.float32).reshape(1, 1, 1, 3)
     print("normalization mean:", mean.ravel(), "variance:", variance.ravel())
@@ -71,13 +73,13 @@ def export(model_path: Path, out_path: Path):
     print(f"saved {out_path} ({out_path.stat().st_size / 1e6:.1f} MB)")
 
 
-def verify(model_path: Path, onnx_path: Path, data_dir: Path):
+def verify(model_path: Path, onnx_path: Path, data_dir: Path, model_dir: Path):
     """Compare ONNX and Keras predictions on every test image."""
     import onnxruntime as ort
     import tensorflow as tf
     from featherly_ml.preprocessing import decode_and_resize
 
-    names = json.loads((ML_DIR / "models" / "class_names.json").read_text(encoding="utf-8"))
+    names = json.loads((model_dir / "class_names.json").read_text(encoding="utf-8"))
     index = {n: i for i, n in enumerate(names)}
     paths, labels = [], []
     for d in sorted((data_dir / "Test").iterdir()):
@@ -88,8 +90,9 @@ def verify(model_path: Path, onnx_path: Path, data_dir: Path):
 
     sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
     keras_model = tf.keras.models.load_model(model_path, compile=False)
+    size = tuple(keras_model.input_shape[1:3])
     ds = (tf.data.Dataset.from_tensor_slices(paths)
-          .map(lambda p: decode_and_resize(tf.io.read_file(p)), num_parallel_calls=tf.data.AUTOTUNE)
+          .map(lambda p: decode_and_resize(tf.io.read_file(p), size), num_parallel_calls=tf.data.AUTOTUNE)
           .batch(64))
     kp, op = [], []
     for batch in ds:
@@ -105,26 +108,38 @@ def verify(model_path: Path, onnx_path: Path, data_dir: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default=str(ML_DIR / "models" / "featherly_bird_model.keras"))
+    ap.add_argument("--model-dir", default=str(ML_DIR / "models"),
+                    help="folder with featherly_bird_model.keras, class_names.json, model_metadata.json")
     ap.add_argument("--out", default=str(ROOT / "model" / "featherly.onnx"))
     ap.add_argument("--data-dir", default=str(ROOT / "archive"))
     ap.add_argument("--verify", action="store_true", help="only compare an existing ONNX file with Keras")
     args = ap.parse_args()
+    model_dir = Path(args.model_dir)
+    model_path = model_dir / "featherly_bird_model.keras"
 
     if args.verify:
-        verify(Path(args.model), Path(args.out), Path(args.data_dir))
+        verify(model_path, Path(args.out), Path(args.data_dir), model_dir)
         return
-    export(Path(args.model), Path(args.out))
+    export(model_path, Path(args.out))
     # The demo page needs the class names and threshold next to the model.
     out_dir = Path(args.out).parent
-    shutil.copy2(ML_DIR / "models" / "class_names.json", out_dir / "class_names.json")
-    meta = json.loads((ML_DIR / "models" / "model_metadata.json").read_text(encoding="utf-8"))
+    shutil.copy2(model_dir / "class_names.json", out_dir / "class_names.json")
+    meta = json.loads((model_dir / "model_metadata.json").read_text(encoding="utf-8"))
+    m = meta["metrics"]
+    if "test" in m:   # v2 layout: separate scores for the original and Indian test sets
+        info_metrics = {"test_accuracy": m["test"]["all"]["accuracy"],
+                        "test_top3_accuracy": m["test"]["all"]["top3_accuracy"],
+                        "test_accuracy_original_200": m["test"]["original_200"]["accuracy"],
+                        "test_accuracy_indian": m["test"]["indian"]["accuracy"]}
+    else:
+        info_metrics = {"test_accuracy": m["test_accuracy"], "test_top3_accuracy": m["test_top3_accuracy"]}
     (out_dir / "model_info.json").write_text(json.dumps({
         "model_version": meta["model_version"],
+        "input_size": meta["input"]["size"],
         "confidence_threshold": meta["confidence_threshold"]["value"],
-        "test_accuracy": meta["metrics"]["test_accuracy"],
-        "test_top3_accuracy": meta["metrics"]["test_top3_accuracy"],
+        **info_metrics,
         "num_classes": meta["num_classes"],
+        "test_images": sum(v["images"] for k, v in m["test"].items() if k != "all") if "test" in m else None,
     }, indent=2), encoding="utf-8")
     print(f"wrote class_names.json and model_info.json to {out_dir}")
 

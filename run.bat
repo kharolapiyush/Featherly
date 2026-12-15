@@ -16,6 +16,7 @@ set "WEB_URL=http://localhost:5173"
 set "API_URL=http://localhost:8000"
 set "VENV_PY=%USERPROFILE%\.venvs\featherly\Scripts\python.exe"
 set "MODEL=ml\models\featherly_bird_model.keras"
+if exist "ml\models\v2\featherly_bird_model.keras" set "MODEL=ml\models\v2\featherly_bird_model.keras"
 
 REM ---- Node.js is required for the website ----
 where npm >nul 2>nul

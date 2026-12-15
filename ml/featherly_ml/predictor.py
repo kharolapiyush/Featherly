@@ -15,7 +15,9 @@ import tensorflow as tf
 
 from .preprocessing import load_image_bytes, load_image_file
 
-DEFAULT_MODEL_DIR = Path(__file__).resolve().parents[1] / "models"
+_MODELS = Path(__file__).resolve().parents[1] / "models"
+# Model v2 (original 200 + Indian species) when trained, else model v1.
+DEFAULT_MODEL_DIR = _MODELS / "v2" if (_MODELS / "v2" / "featherly_bird_model.keras").exists() else _MODELS
 
 
 def display_name(class_name: str) -> str:
@@ -51,9 +53,11 @@ class BirdPredictor:
             self.metadata.get("confidence_threshold", {}).get("value", 0.5)
         )
         self.model_version = self.metadata.get("model_version", "unknown")
+        # Input size comes from the model itself (224 for v1, 300 for v2).
+        self.image_size = tuple(self.model.input_shape[1:3])
 
     def _predict_array(self, image: np.ndarray, top_k: int) -> list[Prediction]:
-        batch = np.expand_dims(image, axis=0)              # (1, 224, 224, 3)
+        batch = np.expand_dims(image, axis=0)              # (1, height, width, 3)
         probs = self.model.predict(batch, verbose=0)[0]    # (num_classes,)
         top = np.argsort(probs)[::-1][:top_k]              # highest first
         return [
@@ -62,15 +66,15 @@ class BirdPredictor:
         ]
 
     def predict_file(self, path: str | Path, top_k: int = 3) -> list[Prediction]:
-        return self._predict_array(load_image_file(str(path)), top_k)
+        return self._predict_array(load_image_file(str(path), self.image_size), top_k)
 
     def predict_bytes(self, data: bytes, top_k: int = 3) -> list[Prediction]:
-        return self._predict_array(load_image_bytes(data), top_k)
+        return self._predict_array(load_image_bytes(data, self.image_size), top_k)
 
     def status(self, predictions: list[Prediction]) -> str:
         """'identified' if the top confidence reaches the threshold, else 'uncertain'.
 
-        Note: this model only knows its 200 species. It cannot truly detect
+        Note: the model only knows the species it was trained on. It cannot truly detect
         "this is not a bird"; a non-bird photo usually just gets a low
         confidence and is reported as uncertain.
         """
