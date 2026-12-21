@@ -2,21 +2,21 @@
 
 AI-powered bird identification and species discovery platform using deep learning.
 Upload a photo of a bird and Featherly predicts its species, with a confidence score
-and the top three matches. The website is branded **Avestra AI**.
+and the top three matches. It knows **296 species**: 200 mostly North American birds and
+96 common birds of India (peafowl, mynas, bulbuls, kingfishers, kites and more). The website is branded **Avestra AI**.
 
-> Status: work in progress. The image model, prediction API and website work end to end.
-> The bird information database (Phase 7) and the Android app are not built yet.
+> Status: work in progress. The image model, prediction API, species facts and website work end to end.
+> The Android app is not built yet.
 
 ## Live demo
 
 **[kharolapiyush.github.io/Featherly](https://kharolapiyush.github.io/Featherly/)**: try it with your own bird photos.
 
 The demo runs the trained model **entirely in your browser** (ONNX Runtime Web), so photos are never uploaded
-and no server is needed. The first identification downloads the 17 MB model; after that, each prediction takes
+and no server is needed. The first identification downloads the 45 MB model; after that, each prediction takes
 well under a second.
 
-The exported ONNX model gives the same top answer as the original Keras model on all 2,374 test images
-(checked with `ml/export/export_onnx.py --verify`). Browsers resize photos slightly differently from
+The exported ONNX model is checked against the original Keras model with `ml/export/export_onnx.py --verify`. Browsers resize photos slightly differently from
 TensorFlow, so confidence values in the demo can differ by a point or two, and close-call ("not sure")
 results may list their guesses in a different order.
 
@@ -65,7 +65,7 @@ All results below are real outputs of the trained model on photos from the held-
 
 - **Drag-and-drop identification**: drop, browse or paste a photo, preview it, then click *Identify bird*
 - **Confidence and top-3 predictions**; low-confidence results are shown as "not sure" instead of a confident wrong answer
-- **200 bird species** recognised by an EfficientNetB0 transfer-learning model
+- **296 bird species** (200 original + 96 Indian) recognised by a fine-tuned EfficientNetB3 model
 - **Species facts** for every bird: scientific name, family and order, IUCN conservation status, lifespan where recorded, where it lives, diet and appearance, with links to the sources
 - **REST API** (FastAPI) shared by the website and, later, the mobile app
 - **Explore, Recent identifications and Favourites** pages (history and favourites are stored in the browser for now)
@@ -79,19 +79,19 @@ and every profile links to them:
 
 | Fact | Source | Species covered |
 |---|---|---|
-| Scientific name, family, order | Wikidata | 200 / 200 |
-| Conservation status (IUCN Red List category) | Wikidata, else the Wikipedia infobox | 196 / 200 |
-| Description, where it lives, diet, appearance | Excerpts from the English Wikipedia article (CC BY-SA 4.0) | 200 / 152 / 127 / 192 |
-| Maximum recorded lifespan (wild or captive) | [AnAge](https://genomics.senescence.info/species/), Human Ageing Genomic Resources[^anage] | 154 / 200 |
-| Lifespan sentence | Quoted from the Wikipedia article | 38 / 200 |
-| Photo with author and licence | Wikimedia Commons | 200 / 200 |
+| Scientific name, family, order | Wikidata | 296 / 296 |
+| Conservation status (IUCN Red List category) | Wikidata, else the Wikipedia infobox | 288 / 296 |
+| Description, where it lives, diet, appearance | Excerpts from the English Wikipedia article (CC BY-SA 4.0) | 296 / 229 / 163 / 286 |
+| Maximum recorded lifespan (wild or captive) | [AnAge](https://genomics.senescence.info/species/), Human Ageing Genomic Resources[^anage] | 191 / 296 (wild or captive record, plus quoted text) |
+| Photo with author and licence | Wikimedia Commons | 296 / 296 |
 
 A "How rare is it?" meter turns the IUCN category into plain words, from *Not rare* (Least Concern: "widespread
-and abundant") to *Extremely rare* (Critically Endangered). 174 of the 200 species are Least Concern.
+and abundant") to *Extremely rare* (Critically Endangered). Most species in the app are Least Concern.
 
 Missing facts are left empty, never estimated. The conservation status describes **extinction risk**,
 not how often you will see the bird: a Least Concern species can still be hard to find where you live.
-The 4 species without a status are three genus-level classes (IUCN assesses species) and Spotted Catbird.
+The 8 species without a status are genus-level classes (IUCN assesses species) or recently split species
+that Wikidata does not yet list a category for.
 
 The output is `species/birds.json`, used by both the backend and the browser demo.
 
@@ -108,29 +108,41 @@ py species/build_species_info.py
 
 ## Model results
 
-Measured on the held-out test set, which was never used for training or for choosing settings.
+**Model v2** (current): EfficientNetB3 at 300×300 px, 296 classes. Measured on held-out test sets that were
+never used for training or for choosing settings.
 
-| Split | Images | Accuracy | Top-3 accuracy |
-|---|---|---|---|
-| Train (no augmentation) | 8,030 | 95.3% | |
-| Validation | 1,383 | 71.8% | 87.8% |
-| **Test** | **2,374** | **73.4%** | **88.7%** |
+| Test set | Images | Accuracy | Top-3 accuracy | Macro F1 |
+|---|---|---|---|---|
+| Original 200 species | 2,374 | **78.8%** | 91.3% | 0.804 |
+| 96 Indian species (+4 shared) | 2,952 | **65.5%** | 79.5% | 0.656 |
+| All | 5,326 | 71.4% | 84.8% | 0.748 |
 
-- Macro F1 on test: **0.732**
-- Confidence threshold: **0.65**, chosen on validation data. On the test set it accepts 59% of photos, and 92% of those are correct.
-- Training: about 55 minutes on CPU (AMD Ryzen 5 5600H). TensorFlow has no GPU support on native Windows.
-- Most errors are between look-alike species (e.g. Fish Crow vs American Crow, terns, gulls, sparrows).
+For comparison, model v1 (EfficientNetB0, 200 species) scored 73.4% on the same original test set.
 
-![Training and validation accuracy and loss per epoch](ml/evaluation/results/training_curves.png)
+How v2 got there (each step was decided on **validation** data, original 200 species):
 
-Validation accuracy levels off at about 72% while training accuracy keeps rising. Fine-tuning (after the dashed line)
-made validation loss worse, so the model saved before fine-tuning is the one used.
+| Step | Validation accuracy |
+|---|---|
+| v1: EfficientNetB0, head trained on frozen features | 72.3% |
+| EfficientNetB3 instead of B0 ([backbone comparison](ml/experiments/backbone_comparison.json)) | 76.6% |
+| + fine-tune block6, block7 and top_conv ([experiment](ml/experiments/finetune_top_blocks.json)) | 79.6% |
 
-Full reports, the confusion matrix and the training curves are in [`ml/evaluation/results/`](ml/evaluation/results/).
+Fine-tuning on a CPU: the frozen lower half of the network runs once per photo and its output is cached;
+only the top blocks and the classifier are then trained (8 epochs, about 1.5 hours on a Ryzen 5 5600H).
 
-**Limitations:** the model only knows the 200 (mostly North American) species it was trained on.
-Photos of other species, or of no bird at all, cannot be identified correctly; they usually come back as low confidence.
-Real-world phone photos will score lower than this curated test set.
+- **Confidence threshold: 0.90**, chosen on validation (lowest threshold where at least 90% of accepted photos
+  are correct). On the test set it accepts 63% of photos, and 91% of those are correct. Below it, the app says
+  "not sure" and shows its top 3 guesses.
+- Hardest Indian species: Large-billed Crow, Brown Shrike, Indian Cormorant, Jungle Myna and Shikra (38–43%),
+  mostly confused with close relatives. Per-species scores: [`ml/models/v2/indian_per_class_test.json`](ml/models/v2/indian_per_class_test.json).
+- **Indian Peafowl:** 18 of 29 test photos correct. All 18 clear photos of a peacock or peahen were recognised;
+  the 11 misses were tiny, distant birds in grass or trees, or a single feather.
+
+**Limitations:** the Indian test photos are real iNaturalist field photos (often distant, partly hidden or blurry),
+so they are much harder than the curated original dataset. The model only knows these 296 species; other birds,
+or photos with no bird, usually come back as "not sure". Accuracy on your own phone photos will vary.
+
+v1 reports, confusion matrix and training curves: [`ml/evaluation/results/`](ml/evaluation/results/).
 
 ## Architecture
 
@@ -147,7 +159,7 @@ so images are prepared identically during training and prediction.
 
 | Part | Technology |
 |---|---|
-| Model | Python 3.13, TensorFlow 2.22 / Keras 3, EfficientNetB0, scikit-learn |
+| Model | Python 3.13, TensorFlow 2.22 / Keras 3, EfficientNetB3 (fine-tuned), scikit-learn |
 | Backend | FastAPI, Uvicorn, Pillow |
 | Website | React 19, TypeScript, Vite, Tailwind CSS 4, Lucide icons |
 | Database | PostgreSQL (planned) |
@@ -195,13 +207,16 @@ The environment is kept outside the project folder because TensorFlow is about 1
 
 ### 2. Train the model
 
-The trained model file (`ml/models/featherly_bird_model.keras`, 20 MB) is not stored in git, so create it once:
+Model files (`*.keras`) are not stored in git, so create them once. Model v2 (recommended):
 
 ```powershell
-python ml/data/inspect_dataset.py           # check the dataset
-python ml/training/train_bird_model.py      # train (about 55 min on CPU)
-python ml/evaluation/evaluate_model.py      # evaluate on the test set
+python ml/data/collect_inaturalist.py --species 100 --per-species 200   # Indian bird photos (about 1.5 h)
+python ml/data/check_indian_birds.py                                     # remove duplicates
+python ml/training/train_v2_indian.py                                    # train v2 (about 2.5 h on CPU)
 ```
+
+Model v1 (200 species only): `python ml/training/train_bird_model.py` (about 55 min).
+The backend, `run.bat` and the predictor use `ml/models/v2/` automatically when it exists.
 
 ### 3. Run the app
 
@@ -250,8 +265,8 @@ python -m http.server 8090     # from the project root, then open http://localho
 **After retraining**, re-export the model for the demo and check it against Keras:
 
 ```powershell
-python ml/export/export_onnx.py           # writes model/featherly.onnx, class_names.json, model_info.json
-python ml/export/export_onnx.py --verify  # compares ONNX with Keras on the test set
+python ml/export/export_onnx.py --model-dir ml/models/v2           # writes model/featherly.onnx, class_names.json, model_info.json
+python ml/export/export_onnx.py --model-dir ml/models/v2 --verify  # compares ONNX with Keras on the test set
 ```
 
 **Example photos (optional):** put your own photos in `samples/` and list them in
@@ -264,7 +279,7 @@ They appear as clickable examples under the upload area. Only add photos you hav
 |---|---|---|
 | GET | `/health` | Model status, version, number of classes, threshold |
 | POST | `/predict` | Upload an image (`file` field); returns status and top-3 predictions |
-| GET | `/birds?limit=&offset=` | All 200 species, alphabetical |
+| GET | `/birds?limit=&offset=` | All 296 species, alphabetical |
 | GET | `/birds/search?q=` | Search by common name, scientific name, family or order |
 | GET | `/birds/{id}` | Full species profile |
 
@@ -299,7 +314,8 @@ The full contract is in [`web/API_CONTRACT.md`](web/API_CONTRACT.md).
 - [x] Transfer-learning model, evaluation and confidence threshold
 - [x] FastAPI prediction backend
 - [x] React website with drag-and-drop identification
-- [x] Species facts for all 200 birds (taxonomy, conservation status, lifespan, range, diet), with sources
+- [x] 96 common Indian species from iNaturalist; fine-tuned EfficientNetB3 (model v2)
+- [x] Species facts for all 296 birds (taxonomy, conservation status, lifespan, range, diet), with sources
 - [x] Bird profile and Explore pages backed by the API
 - [ ] Move species data into PostgreSQL; add local-language names and range maps
 - [ ] Flutter Android app using the same API
@@ -309,9 +325,20 @@ The full contract is in [`web/API_CONTRACT.md`](web/API_CONTRACT.md).
 
 ## Dataset
 
-Training used a dataset of about 11,800 images of 200 bird species, split into `Train/` (9,414) and `Test/` (2,374).
-The file names match the Caltech-UCSD Birds-200-2011 (CUB-200-2011) dataset. Its images are intended for
-non-commercial research and education. The dataset is not redistributed in this repository.
+**Original 200 species:** about 11,800 images split into `Train/` (9,414) and `Test/` (2,374). The file names
+match the Caltech-UCSD Birds-200-2011 (CUB-200-2011) dataset. Its images are intended for non-commercial
+research and education.
+
+**Indian species:** 20,000 research-grade photos of the 100 most-observed bird species in India, from
+[iNaturalist](https://www.inaturalist.org), downloaded by [`ml/data/collect_inaturalist.py`](ml/data/collect_inaturalist.py).
+Only Creative Commons photos are used (CC0, CC BY, CC BY-NC, CC BY-SA, CC BY-NC-SA). At most 3 photos per
+observer per species, and train/validation/test are split **by observer** (70/15/15) so the same person's photos
+never appear in both training and test. 88 duplicate or unreadable photos were removed
+([`check_indian_birds.py`](ml/data/check_indian_birds.py)); 19,912 remain. 4 of the 100 species were already in the
+original 200 and add photos to those classes. Every photo's licence, author and source observation is listed in
+[`ml/data/indian_birds_manifest.csv`](ml/data/indian_birds_manifest.csv).
+
+Neither dataset's images are redistributed in this repository.
 
 ## Author
 

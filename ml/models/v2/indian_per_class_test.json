@@ -1,0 +1,602 @@
+[
+ {
+  "class_name": "Barn_Swallow",
+  "test_images": 29,
+  "accuracy": 0.448,
+  "most_confused_with": "Eastern_Red_rumped_Swallow"
+ },
+ {
+  "class_name": "House_Sparrow",
+  "test_images": 30,
+  "accuracy": 0.5,
+  "most_confused_with": "Scaly_breasted_Munia"
+ },
+ {
+  "class_name": "Pied_Kingfisher",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Asian_Openbill"
+ },
+ {
+  "class_name": "White_breasted_Kingfisher",
+  "test_images": 29,
+  "accuracy": 0.483,
+  "most_confused_with": "Common_Kingfisher"
+ },
+ {
+  "class_name": "Ashy_Prinia",
+  "test_images": 30,
+  "accuracy": 0.5,
+  "most_confused_with": "Plain_Prinia"
+ },
+ {
+  "class_name": "Asian_Green_Bee_eater",
+  "test_images": 29,
+  "accuracy": 0.69,
+  "most_confused_with": "Plum_headed_Parakeet"
+ },
+ {
+  "class_name": "Asian_Koel",
+  "test_images": 29,
+  "accuracy": 0.552,
+  "most_confused_with": "Black_Drongo"
+ },
+ {
+  "class_name": "Asian_Openbill",
+  "test_images": 29,
+  "accuracy": 0.586,
+  "most_confused_with": "Painted_Stork"
+ },
+ {
+  "class_name": "Asian_Tit",
+  "test_images": 29,
+  "accuracy": 0.517,
+  "most_confused_with": "Indian_Paradise_Flycatcher"
+ },
+ {
+  "class_name": "Baya_Weaver",
+  "test_images": 30,
+  "accuracy": 0.8,
+  "most_confused_with": "Ashy_Prinia"
+ },
+ {
+  "class_name": "Black_Drongo",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Pied_Bushchat"
+ },
+ {
+  "class_name": "Black_Kite",
+  "test_images": 29,
+  "accuracy": 0.448,
+  "most_confused_with": "Brahminy_Kite"
+ },
+ {
+  "class_name": "Black_crowned_Night_Heron",
+  "test_images": 30,
+  "accuracy": 0.467,
+  "most_confused_with": "Grey_Heron"
+ },
+ {
+  "class_name": "Black_headed_Ibis",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Pied_Kingfisher"
+ },
+ {
+  "class_name": "Black_hooded_Oriole",
+  "test_images": 30,
+  "accuracy": 0.833,
+  "most_confused_with": "Indian_Golden_Oriole"
+ },
+ {
+  "class_name": "Black_rumped_Flameback",
+  "test_images": 30,
+  "accuracy": 0.867,
+  "most_confused_with": "Common_Kingfisher"
+ },
+ {
+  "class_name": "Black_winged_Kite",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Black_headed_Ibis"
+ },
+ {
+  "class_name": "Black_winged_Stilt",
+  "test_images": 29,
+  "accuracy": 0.724,
+  "most_confused_with": "Indian_Spot_billed_Duck"
+ },
+ {
+  "class_name": "Blue_tailed_Bee_eater",
+  "test_images": 30,
+  "accuracy": 0.633,
+  "most_confused_with": "Asian_Green_Bee_eater"
+ },
+ {
+  "class_name": "Brahminy_Kite",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Oriental_Honey_buzzard"
+ },
+ {
+  "class_name": "Brahminy_Starling",
+  "test_images": 29,
+  "accuracy": 0.552,
+  "most_confused_with": "Siberian_Stonechat"
+ },
+ {
+  "class_name": "Bronze_winged_Jacana",
+  "test_images": 30,
+  "accuracy": 0.633,
+  "most_confused_with": "Indian_Spot_billed_Duck"
+ },
+ {
+  "class_name": "Brown_Shrike",
+  "test_images": 27,
+  "accuracy": 0.407,
+  "most_confused_with": "Ashy_Prinia"
+ },
+ {
+  "class_name": "Common_Hoopoe",
+  "test_images": 30,
+  "accuracy": 0.8,
+  "most_confused_with": "Pied_Kingfisher"
+ },
+ {
+  "class_name": "Common_Iora",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Baya_Weaver"
+ },
+ {
+  "class_name": "Common_Kingfisher",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "White_breasted_Kingfisher"
+ },
+ {
+  "class_name": "Common_Myna",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "Jungle_Myna"
+ },
+ {
+  "class_name": "Common_Sandpiper",
+  "test_images": 28,
+  "accuracy": 0.857,
+  "most_confused_with": "Black_winged_Stilt"
+ },
+ {
+  "class_name": "Common_Tailorbird",
+  "test_images": 30,
+  "accuracy": 0.567,
+  "most_confused_with": "Indian_White_eye"
+ },
+ {
+  "class_name": "Coppersmith_Barbet",
+  "test_images": 30,
+  "accuracy": 0.6,
+  "most_confused_with": "Blue_tailed_Bee_eater"
+ },
+ {
+  "class_name": "Crested_Serpent_Eagle",
+  "test_images": 29,
+  "accuracy": 0.759,
+  "most_confused_with": "Black_Kite"
+ },
+ {
+  "class_name": "Eastern_Cattle_Egret",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Medium_Egret"
+ },
+ {
+  "class_name": "Eastern_Red_rumped_Swallow",
+  "test_images": 30,
+  "accuracy": 0.6,
+  "most_confused_with": "Barn_Swallow"
+ },
+ {
+  "class_name": "Eurasian_Collared_Dove",
+  "test_images": 31,
+  "accuracy": 0.774,
+  "most_confused_with": "Black_winged_Kite"
+ },
+ {
+  "class_name": "Eurasian_Coot",
+  "test_images": 30,
+  "accuracy": 0.633,
+  "most_confused_with": "Bronze_winged_Jacana"
+ },
+ {
+  "class_name": "Eurasian_Moorhen",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Bronze_winged_Jacana"
+ },
+ {
+  "class_name": "Glossy_Ibis",
+  "test_images": 29,
+  "accuracy": 0.586,
+  "most_confused_with": "Red_naped_Ibis"
+ },
+ {
+  "class_name": "Gray_headed_Swamphen",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Ashy_Prinia"
+ },
+ {
+  "class_name": "Great_Cormorant",
+  "test_images": 29,
+  "accuracy": 0.552,
+  "most_confused_with": "Indian_Cormorant"
+ },
+ {
+  "class_name": "Great_Egret",
+  "test_images": 30,
+  "accuracy": 0.533,
+  "most_confused_with": "Little_Egret"
+ },
+ {
+  "class_name": "Greater_Coucal",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "Asian_Koel"
+ },
+ {
+  "class_name": "Greater_Racket_tailed_Drongo",
+  "test_images": 30,
+  "accuracy": 0.6,
+  "most_confused_with": "Black_Drongo"
+ },
+ {
+  "class_name": "Grey_Heron",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Asian_Openbill"
+ },
+ {
+  "class_name": "House_Crow",
+  "test_images": 29,
+  "accuracy": 0.483,
+  "most_confused_with": "Large_billed_Crow"
+ },
+ {
+  "class_name": "Indian_Cormorant",
+  "test_images": 29,
+  "accuracy": 0.414,
+  "most_confused_with": "Great_Cormorant"
+ },
+ {
+  "class_name": "Indian_Golden_Oriole",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "Black_hooded_Oriole"
+ },
+ {
+  "class_name": "Indian_Grey_Hornbill",
+  "test_images": 29,
+  "accuracy": 0.552,
+  "most_confused_with": "Crested_Serpent_Eagle"
+ },
+ {
+  "class_name": "Indian_Paradise_Flycatcher",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Asian_Tit"
+ },
+ {
+  "class_name": "Indian_Peafowl",
+  "test_images": 29,
+  "accuracy": 0.621,
+  "most_confused_with": "Bronze_winged_Jacana"
+ },
+ {
+  "class_name": "Indian_Pied_Starling",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Wood_Sandpiper"
+ },
+ {
+  "class_name": "Indian_Pond_Heron",
+  "test_images": 30,
+  "accuracy": 0.867,
+  "most_confused_with": "Eastern_Cattle_Egret"
+ },
+ {
+  "class_name": "Indian_Robin",
+  "test_images": 30,
+  "accuracy": 0.833,
+  "most_confused_with": "Rusty_Blackbird"
+ },
+ {
+  "class_name": "Indian_Roller",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "Scaly_breasted_Munia"
+ },
+ {
+  "class_name": "Indian_Silverbill",
+  "test_images": 30,
+  "accuracy": 0.5,
+  "most_confused_with": "Barn_Swallow"
+ },
+ {
+  "class_name": "Indian_Spot_billed_Duck",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "Little_Grebe"
+ },
+ {
+  "class_name": "Indian_White_eye",
+  "test_images": 30,
+  "accuracy": 0.5,
+  "most_confused_with": "Common_Tailorbird"
+ },
+ {
+  "class_name": "Jungle_Babbler",
+  "test_images": 29,
+  "accuracy": 0.586,
+  "most_confused_with": "Yellow_billed_Babbler"
+ },
+ {
+  "class_name": "Jungle_Myna",
+  "test_images": 29,
+  "accuracy": 0.414,
+  "most_confused_with": "Common_Myna"
+ },
+ {
+  "class_name": "Large_billed_Crow",
+  "test_images": 29,
+  "accuracy": 0.379,
+  "most_confused_with": "Rock_Pigeon"
+ },
+ {
+  "class_name": "Laughing_Dove",
+  "test_images": 30,
+  "accuracy": 0.533,
+  "most_confused_with": "Ashy_Prinia"
+ },
+ {
+  "class_name": "Lesser_Whistling_Duck",
+  "test_images": 31,
+  "accuracy": 0.548,
+  "most_confused_with": "Eurasian_Coot"
+ },
+ {
+  "class_name": "Little_Cormorant",
+  "test_images": 30,
+  "accuracy": 0.5,
+  "most_confused_with": "Indian_Cormorant"
+ },
+ {
+  "class_name": "Little_Egret",
+  "test_images": 31,
+  "accuracy": 0.71,
+  "most_confused_with": "Common_Sandpiper"
+ },
+ {
+  "class_name": "Little_Grebe",
+  "test_images": 29,
+  "accuracy": 0.862,
+  "most_confused_with": "Pomarine_Jaeger"
+ },
+ {
+  "class_name": "Little_Ringed_Plover",
+  "test_images": 30,
+  "accuracy": 0.8,
+  "most_confused_with": "Common_Sandpiper"
+ },
+ {
+  "class_name": "Long_tailed_Shrike",
+  "test_images": 30,
+  "accuracy": 0.7,
+  "most_confused_with": "Brown_Shrike"
+ },
+ {
+  "class_name": "Medium_Egret",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Great_Egret"
+ },
+ {
+  "class_name": "Oriental_Darter",
+  "test_images": 30,
+  "accuracy": 0.767,
+  "most_confused_with": "Grey_Heron"
+ },
+ {
+  "class_name": "Oriental_Honey_buzzard",
+  "test_images": 30,
+  "accuracy": 0.567,
+  "most_confused_with": "Black_Kite"
+ },
+ {
+  "class_name": "Oriental_Magpie_Robin",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Asian_Tit"
+ },
+ {
+  "class_name": "Paddyfield_Pipit",
+  "test_images": 31,
+  "accuracy": 0.903,
+  "most_confused_with": "Brahminy_Starling"
+ },
+ {
+  "class_name": "Painted_Stork",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Asian_Openbill"
+ },
+ {
+  "class_name": "Pied_Bushchat",
+  "test_images": 30,
+  "accuracy": 0.633,
+  "most_confused_with": "Indian_Robin"
+ },
+ {
+  "class_name": "Plain_Prinia",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Brown_Shrike"
+ },
+ {
+  "class_name": "Plum_headed_Parakeet",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "Asian_Green_Bee_eater"
+ },
+ {
+  "class_name": "Purple_Heron",
+  "test_images": 29,
+  "accuracy": 0.759,
+  "most_confused_with": "Grey_Heron"
+ },
+ {
+  "class_name": "Purple_Sunbird",
+  "test_images": 28,
+  "accuracy": 0.857,
+  "most_confused_with": "Black_hooded_Oriole"
+ },
+ {
+  "class_name": "Purple_rumped_Sunbird",
+  "test_images": 29,
+  "accuracy": 0.621,
+  "most_confused_with": "Baya_Weaver"
+ },
+ {
+  "class_name": "Red_naped_Ibis",
+  "test_images": 29,
+  "accuracy": 0.759,
+  "most_confused_with": "Glossy_Ibis"
+ },
+ {
+  "class_name": "Red_vented_Bulbul",
+  "test_images": 30,
+  "accuracy": 0.733,
+  "most_confused_with": "White_browed_Wagtail"
+ },
+ {
+  "class_name": "Red_wattled_Lapwing",
+  "test_images": 29,
+  "accuracy": 0.793,
+  "most_confused_with": "White_browed_Wagtail"
+ },
+ {
+  "class_name": "Red_whiskered_Bulbul",
+  "test_images": 30,
+  "accuracy": 0.467,
+  "most_confused_with": "Common_Tailorbird"
+ },
+ {
+  "class_name": "Rock_Pigeon",
+  "test_images": 30,
+  "accuracy": 0.667,
+  "most_confused_with": "Eurasian_Collared_Dove"
+ },
+ {
+  "class_name": "Rose_ringed_Parakeet",
+  "test_images": 30,
+  "accuracy": 0.767,
+  "most_confused_with": "Plum_headed_Parakeet"
+ },
+ {
+  "class_name": "Rufous_Treepie",
+  "test_images": 28,
+  "accuracy": 0.679,
+  "most_confused_with": "Common_Myna"
+ },
+ {
+  "class_name": "Scaly_breasted_Munia",
+  "test_images": 29,
+  "accuracy": 0.621,
+  "most_confused_with": "Brown_Shrike"
+ },
+ {
+  "class_name": "Shikra",
+  "test_images": 30,
+  "accuracy": 0.433,
+  "most_confused_with": "Oriental_Honey_buzzard"
+ },
+ {
+  "class_name": "Siberian_Stonechat",
+  "test_images": 29,
+  "accuracy": 0.483,
+  "most_confused_with": "Brahminy_Starling"
+ },
+ {
+  "class_name": "Small_Minivet",
+  "test_images": 29,
+  "accuracy": 0.655,
+  "most_confused_with": "Rufous_Treepie"
+ },
+ {
+  "class_name": "Spot_billed_Pelican",
+  "test_images": 29,
+  "accuracy": 0.621,
+  "most_confused_with": "Painted_Stork"
+ },
+ {
+  "class_name": "Spotted_Dove",
+  "test_images": 29,
+  "accuracy": 0.621,
+  "most_confused_with": "Eurasian_Collared_Dove"
+ },
+ {
+  "class_name": "Spotted_Owlet",
+  "test_images": 30,
+  "accuracy": 0.633,
+  "most_confused_with": "Asian_Koel"
+ },
+ {
+  "class_name": "Tickell_s_Blue_Flycatcher",
+  "test_images": 30,
+  "accuracy": 0.833,
+  "most_confused_with": "Asian_Tit"
+ },
+ {
+  "class_name": "White_Wagtail",
+  "test_images": 29,
+  "accuracy": 0.759,
+  "most_confused_with": "White_browed_Wagtail"
+ },
+ {
+  "class_name": "White_breasted_Waterhen",
+  "test_images": 30,
+  "accuracy": 0.7,
+  "most_confused_with": "Little_Grebe"
+ },
+ {
+  "class_name": "White_browed_Wagtail",
+  "test_images": 29,
+  "accuracy": 0.69,
+  "most_confused_with": "Oriental_Magpie_Robin"
+ },
+ {
+  "class_name": "White_cheeked_Barbet",
+  "test_images": 30,
+  "accuracy": 0.7,
+  "most_confused_with": "Tennessee_Warbler"
+ },
+ {
+  "class_name": "Wood_Sandpiper",
+  "test_images": 31,
+  "accuracy": 0.806,
+  "most_confused_with": "Common_Sandpiper"
+ },
+ {
+  "class_name": "Yellow_billed_Babbler",
+  "test_images": 30,
+  "accuracy": 0.467,
+  "most_confused_with": "Jungle_Babbler"
+ },
+ {
+  "class_name": "Yellow_footed_Green_Pigeon",
+  "test_images": 29,
+  "accuracy": 0.69,
+  "most_confused_with": "Barn_Swallow"
+ }
+]

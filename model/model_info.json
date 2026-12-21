@@ -1,7 +1,14 @@
 {
-  "model_version": "efficientnetb0-20261214",
-  "confidence_threshold": 0.65,
-  "test_accuracy": 0.7342038753159225,
-  "test_top3_accuracy": 0.8866891322662174,
-  "num_classes": 200
+  "model_version": "v2-efficientnetb3-20261215",
+  "input_size": [
+    300,
+    300
+  ],
+  "confidence_threshold": 0.9,
+  "test_accuracy": 0.7139,
+  "test_top3_accuracy": 0.8475,
+  "test_accuracy_original_200": 0.7877,
+  "test_accuracy_indian": 0.6545,
+  "num_classes": 296,
+  "test_images": 5326
 }

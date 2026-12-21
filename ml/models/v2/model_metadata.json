@@ -1,0 +1,98 @@
+{
+  "model_name": "featherly_v2_efficientnetb3",
+  "model_version": "v2-efficientnetb3-20261215",
+  "created_utc": "2026-12-15T13:04:07+00:00",
+  "architecture": "EfficientNetB3 (ImageNet weights; block6, block7 and top_conv fine-tuned) + GlobalAveragePooling + Dropout(0.3) + Dense softmax",
+  "framework": "TensorFlow 2.22.0",
+  "input": {
+    "size": [
+      300,
+      300
+    ],
+    "channels": 3,
+    "color": "RGB",
+    "pixel_range": "0-255 float32 (no /255; EfficientNet rescales internally)",
+    "resize": "bilinear with antialias, aspect ratio not preserved"
+  },
+  "num_classes": 296,
+  "num_original_classes": 200,
+  "num_indian_classes": 96,
+  "class_names_file": "class_names.json",
+  "data": {
+    "cub_train": 8030,
+    "cub_val": 1383,
+    "cub_test": 2374,
+    "india_train": 13963,
+    "india_val": 2979,
+    "india_test": 2952,
+    "indian_photos_excluded": 88
+  },
+  "training": {
+    "method": "1) head trained on frozen features; 2) block6, block7, top_conv and head fine-tuned together on cached block5 outputs (BatchNorm frozen, random flips)",
+    "head_epochs": 16,
+    "finetune_epochs": 8,
+    "finetune_learning_rate": "0.0001 cosine decay, AdamW weight decay 1e-4",
+    "batch_size": 32,
+    "device": "CPU",
+    "total_seconds": 8196
+  },
+  "confidence_threshold": {
+    "value": 0.9,
+    "rule": "lowest threshold with >= 90% accuracy on accepted validation images",
+    "validation_accepted_fraction": 0.591,
+    "validation_accuracy_on_accepted": 0.9026
+  },
+  "metrics": {
+    "validation": {
+      "original_200": {
+        "images": 1383,
+        "accuracy": 0.7939,
+        "top3_accuracy": 0.9125,
+        "macro_f1": 0.8092
+      },
+      "indian": {
+        "images": 2979,
+        "accuracy": 0.6485,
+        "top3_accuracy": 0.7962,
+        "macro_f1": 0.6521
+      },
+      "all": {
+        "images": 4362,
+        "accuracy": 0.6946,
+        "top3_accuracy": 0.8331,
+        "macro_f1": 0.7468
+      }
+    },
+    "test": {
+      "original_200": {
+        "images": 2374,
+        "accuracy": 0.7877,
+        "top3_accuracy": 0.9132,
+        "macro_f1": 0.8038,
+        "accepted_fraction": 0.7081,
+        "accuracy_on_accepted": 0.9244
+      },
+      "indian": {
+        "images": 2952,
+        "accuracy": 0.6545,
+        "top3_accuracy": 0.7947,
+        "macro_f1": 0.656,
+        "accepted_fraction": 0.5627,
+        "accuracy_on_accepted": 0.8886
+      },
+      "all": {
+        "images": 5326,
+        "accuracy": 0.7139,
+        "top3_accuracy": 0.8475,
+        "macro_f1": 0.7476,
+        "accepted_fraction": 0.6275,
+        "accuracy_on_accepted": 0.9066
+      }
+    },
+    "validation_frozen_backbone_only": {
+      "original_200": 0.7419,
+      "indian": 0.5831
+    },
+    "train_accuracy_last_epoch": 0.9886
+  }
+}
